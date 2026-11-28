@@ -32,9 +32,9 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 
 /** Clearly distinguishes real centre photographs from representative imagery. */
 export function Photo({
-  src, alt, sizes, caption, className = '', priority = false, ratio, position,
+  src, alt, sizes, caption, className = '', preload = false, ratio, position,
 }: {
-  src: string; alt: string; sizes: string; caption?: string; className?: string; priority?: boolean; ratio?: string; position?: string;
+  src: string; alt: string; sizes: string; caption?: string; className?: string; preload?: boolean; ratio?: string; position?: string;
 }) {
   return (
     <figure className={`photo ${className}`} style={ratio ? { aspectRatio: ratio } : undefined}>
@@ -43,7 +43,7 @@ export function Photo({
         alt={alt}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={preload}
         style={{ objectFit: 'cover', objectPosition: position ?? 'center' }}
       />
       {caption && <figcaption>{caption}</figcaption>}
@@ -77,12 +77,22 @@ export function ContactActions({ light = false }: { light?: boolean }) {
 export function ClosingCta({ title = 'One conversation can be the beginning of a new life.', text = 'If you or someone you love is struggling, reaching out is a courageous first step. Our team is here to listen and help you understand the next steps.' }: { title?: string; text?: string }) {
   return (
     <section className="closing" aria-labelledby="closing-title">
-      <div className="wrap closing__inner">
-        <Image src="/images/emblem.png" alt="" width={72} height={72} className="closing__mark" />
-        <h2 id="closing-title" className="display">{title}</h2>
-        <p className="lede">{text}</p>
-        <ContactActions light />
-        <p className="closing__note">Free to enquire. Your call or message is treated in confidence.</p>
+      <div className="wrap closing__grid">
+        <div className="closing__copy">
+          <Image src="/images/emblem.png" alt="" width={64} height={64} className="closing__mark" />
+          <h2 id="closing-title" className="display">{title}</h2>
+          <p className="lede">{text}</p>
+        </div>
+        <div className="closing__panel">
+          <p className="closing__label">Speak with our team</p>
+          <a href={telHref} className="closing__phone">{site.contact.phoneDisplay}</a>
+          <div className="closing__actions">
+            <a href={telHref} className="btn btn--accent btn--block">Call for Support</a>
+            <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="btn btn--ghost-light btn--block btn--noarrow">WhatsApp Us</a>
+            <Link href="/contact#get-help" className="btn btn--ghost-light btn--block btn--noarrow">Request a Callback</Link>
+          </div>
+          <p className="closing__note">Free to enquire. Your call or message is treated in confidence.</p>
+        </div>
       </div>
     </section>
   );

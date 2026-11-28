@@ -13,42 +13,48 @@ export default function Footer() {
             A place to begin again. We offer compassionate, person-centred support for people affected by addiction, and for the
             families who love them.
           </p>
-          <p className="odia" lang="or">{site.centreNameOdia}</p>
+          <p className="site-footer__odia">
+            <span className="odia" lang="or">{site.centreNameOdia}</span>
+            <span>{site.descriptor}</span>
+          </p>
         </div>
 
-        <nav aria-label="Footer" className="site-footer__col">
-          <h2>Explore</h2>
-          <ul>
-            {nav.map((n) => (
-              <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
-            ))}
-            <li><Link href="/recovery-stories">Recovery Stories</Link></li>
-          </ul>
-        </nav>
+        <div className="site-footer__links">
+          <nav aria-label="Footer" className="site-footer__col">
+            <h2>Explore</h2>
+            <ul>
+              {nav.map((n) => (
+                <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
+              ))}
+              <li><Link href="/recovery-stories">Recovery Stories</Link></li>
+            </ul>
+          </nav>
 
-        <nav aria-label="Services" className="site-footer__col">
-          <h2>Support</h2>
-          <ul>
-            {services.map((s) => (
-              <li key={s.slug}><Link href={serviceHref(s.slug)}>{s.title}</Link></li>
-            ))}
-            <li><Link href="/for-families">Family Counselling</Link></li>
-          </ul>
-        </nav>
+          <nav aria-label="Services" className="site-footer__col">
+            <h2>Support</h2>
+            <ul>
+              {services.map((s) => (
+                <li key={s.slug}><Link href={serviceHref(s.slug)}>{s.title}</Link></li>
+              ))}
+              <li><Link href="/for-families">Family Counselling</Link></li>
+            </ul>
+          </nav>
+        </div>
 
-        <div className="site-footer__col">
+        <div className="site-footer__contact">
           <h2>Contact</h2>
+          <a href={telHref} className="site-footer__phone">{site.contact.phoneDisplay}</a>
+          <ul className="site-footer__quick">
+            <li><a href={whatsappHref()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><Link href="/contact#get-help">Request a callback</Link></li>
+            {site.contact.email && <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>}
+          </ul>
           <address>
             {site.centreName}<br />
             {fullAddress()}<br />
             {site.address.country}
           </address>
-          <ul>
-            <li><a href={telHref}>{site.contact.phoneDisplay}</a></li>
-            <li><a href={whatsappHref()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-            {site.contact.email && <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>}
-            <li><a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer">Find us on the map</a></li>
-          </ul>
+          <a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="site-footer__map">Find us on the map</a>
           {site.social.length > 0 && (
             <ul className="site-footer__social">
               {site.social.map((s) => (
@@ -59,12 +65,14 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="wrap site-footer__emergency">
-        <p>
-          <strong>Medical emergency?</strong> If someone has overdosed, is having seizures or severe withdrawal, or is in danger of
-          harming themselves, call <a href="tel:112">{site.emergency.number}</a> or go to the nearest hospital now. This website is not
-          an emergency service.
-        </p>
+      <div className="wrap">
+        <div className="site-footer__emergency" role="note">
+          <strong>Medical emergency?</strong>
+          <p>
+            If someone has overdosed, is having seizures or severe withdrawal, or is in danger of harming themselves, call{' '}
+            <a href="tel:112">{site.emergency.number}</a> or go to the nearest hospital now. This website is not an emergency service.
+          </p>
+        </div>
       </div>
 
       <div className="wrap site-footer__legal">

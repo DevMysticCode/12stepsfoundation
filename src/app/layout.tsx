@@ -25,9 +25,10 @@ export const viewport: Viewport = { themeColor: '#263d35', width: 'device-width'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${oriya.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable} ${oriya.variable}`}>
       <head>
-        {/* Adds .js so scroll-reveal only hides content when it can actually reveal it */}
+        {/* Adds .js so scroll-reveal only hides content when it can actually reveal it.
+            suppressHydrationWarning on <html> covers this intentional pre-hydration class change. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>

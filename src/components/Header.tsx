@@ -9,7 +9,7 @@ import { nav, site, telHref } from '@/config/site';
 export function Logo({ inverted = false }: { inverted?: boolean }) {
   return (
     <span className={`logo${inverted ? ' logo--inv' : ''}`}>
-      <Image src="/images/emblem.png" alt="" width={44} height={44} className="logo__mark" priority />
+      <Image src="/images/emblem.png" alt="" width={44} height={44} className="logo__mark" loading="eager" />
       <span className="logo__text">
         <span className="logo__name">12Steps<em>Foundation</em></span>
         <span className="logo__sub">{site.centreName} · Nayagarh</span>

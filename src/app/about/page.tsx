@@ -34,7 +34,7 @@ export default function About() {
               </p>
             </div>
             <Reveal>
-              <Photo src="/images/hall-prayer" alt="Residents gathered together in the centre's hall, photographed from behind" sizes="(max-width: 900px) 100vw, 40vw" ratio="4/3" caption="Our hall in Nayagarh" position="50% 60%" />
+              <Photo src="/images/hall-prayer" alt="Residents gathered together in the centre's hall, photographed from behind" sizes="(max-width: 900px) 100vw, 40vw" ratio="4/3" preload caption="Our hall in Nayagarh" position="50% 60%" />
             </Reveal>
           </div>
         </div>
