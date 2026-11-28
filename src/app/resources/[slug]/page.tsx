@@ -23,7 +23,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
     <>
       <section className="page-hero page-hero--sage">
         <div className="wrap wrap--narrow" style={{ marginInline: 'auto' }}>
-          <Breadcrumbs trail={[{ name: 'Resources', path: '/resources' }, { name: r.title, path: `/resources/${r.slug}` }]} />
+          <Breadcrumbs trail={[{ name: 'For Families', path: '/for-families' }, { name: r.title, path: `/resources/${r.slug}` }]} />
           <Eyebrow>{r.kicker} · {r.minutes} min read</Eyebrow>
           <h1 className="display" style={{ fontSize: 'clamp(2.2rem, 5.5vw, 4rem)', maxWidth: 'none' }}>{r.title}</h1>
         </div>

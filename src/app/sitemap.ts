@@ -6,7 +6,7 @@ import { resources } from '@/content/general';
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const paths = [
-    '/', '/about', '/approach', '/services', '/for-families', '/resources', '/recovery-stories', '/contact', '/privacy', '/terms',
+    '/', '/about', '/approach', '/services', '/for-families', '/recovery-stories', '/contact', '/privacy', '/terms',
     ...services.map((s) => `/services/${s.slug}`),
     ...resources.map((r) => `/resources/${r.slug}`),
   ];

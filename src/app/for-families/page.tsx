@@ -519,9 +519,6 @@ export default function Families() {
               <Eyebrow>Guides for families</Eyebrow>
               <h2 id="guides-title" className="h2">Short guides, <em>read at your own pace.</em></h2>
             </Reveal>
-            <Reveal delay={100}>
-              <Link href="/resources" className="link-arrow">All resources</Link>
-            </Reveal>
           </div>
 
           <div className="ff-guides__grid">

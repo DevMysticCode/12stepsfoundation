@@ -70,6 +70,5 @@ export const nav = [
   { label: 'Our Approach', href: '/approach' },
   { label: 'Programs & Services', href: '/services' },
   { label: 'For Families', href: '/for-families' },
-  { label: 'Resources', href: '/resources' },
   { label: 'Contact', href: '/contact' },
 ] as const;
