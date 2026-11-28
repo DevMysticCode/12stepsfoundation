@@ -3,6 +3,13 @@ import { Logo } from './Header';
 import { nav, site, telHref, whatsappHref } from '@/config/site';
 import { serviceAreas } from '@/content/services';
 
+/** Short labels for the family guides in content/general.ts (resources), linked from every page. */
+const familyGuides = [
+  { slug: 'signs-someone-needs-help', label: 'Signs a loved one may need help' },
+  { slug: 'how-to-talk-to-a-loved-one', label: 'Talking to someone you love' },
+  { slug: 'looking-after-yourself-as-a-family-member', label: 'Looking after yourself' },
+];
+
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -29,6 +36,12 @@ export default function Footer() {
               <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
             ))}
             <li><Link href="/recovery-stories">Recovery Stories</Link></li>
+          </ul>
+          <h2 className="site-footer__subhead">Family guides</h2>
+          <ul>
+            {familyGuides.map((g) => (
+              <li key={g.slug}><Link href={`/resources/${g.slug}`}>{g.label}</Link></li>
+            ))}
           </ul>
         </nav>
 
