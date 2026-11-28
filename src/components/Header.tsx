@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 import { nav, site, telHref } from '@/config/site';
 
 export function Logo({ inverted = false }: { inverted?: boolean }) {
@@ -20,8 +20,13 @@ export function Logo({ inverted = false }: { inverted?: boolean }) {
 
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // The page a click is taking us to, set the moment the link is pressed and cleared once it has arrived.
+  // Drives the instant nav highlight and the progress bar, so a click never feels ignored.
+  const [pendingPath, setPendingPath] = useState<string | null>(null);
+  const pendingRef = useRef<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -30,7 +35,35 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setPendingPath(null);
+    pendingRef.current = null;
+  }, [pathname]);
+
+  // Safety net: never leave the progress bar running if a navigation is abandoned.
+  useEffect(() => {
+    if (!pendingPath) return;
+    const t = window.setTimeout(() => {
+      pendingRef.current = null;
+      setPendingPath(null);
+    }, 10000);
+    return () => window.clearTimeout(t);
+  }, [pendingPath]);
+
+  // Warm every main page in the background once the current one has settled. <Link> only prefetches links that are
+  // visible, and on phones the nav is hidden inside the closed menu, so without this the first tap waits on the network.
+  useEffect(() => {
+    const warm = () => {
+      for (const n of nav) router.prefetch(n.href);
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(warm, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const t = window.setTimeout(warm, 1200);
+    return () => window.clearTimeout(t);
+  }, [router]);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -42,15 +75,29 @@ export default function Header() {
     };
   }, [open]);
 
-  // A link to the page you are already on (logo, "Home" in the footer) scrolls smoothly back to the top
-  // instead of doing nothing. Capture phase so it runs before Next's <Link> handler.
+  // Every same-site link click, in the capture phase so it runs before Next's <Link> handler:
+  // - a link to the page you are already on (logo, "Home") scrolls smoothly back to the top instead of doing nothing;
+  // - a link to another page closes the menu at once and shows progress; a repeat click on the page that is
+  //   already loading is ignored rather than restarting the navigation.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!a || (a.target && a.target !== '_self')) return;
       const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || url.hash) return;
+      if (url.origin !== location.origin) return;
+      if (url.pathname !== location.pathname) {
+        if (a.hasAttribute('download')) return;
+        setOpen(false);
+        if (pendingRef.current === url.pathname) {
+          e.preventDefault();
+          return;
+        }
+        pendingRef.current = url.pathname;
+        setPendingPath(url.pathname);
+        return;
+      }
+      if (url.search !== location.search || url.hash) return;
       e.preventDefault();
       setOpen(false);
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -60,17 +107,19 @@ export default function Header() {
     return () => document.removeEventListener('click', onClick, true);
   }, []);
 
-  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+  const current = pendingPath ?? pathname;
+  const isActive = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
 
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
+      {pendingPath && <span className="route-progress" aria-hidden="true" />}
       <div className="site-header__bar wrap">
         <Link href="/" aria-label={`${site.name} home`} className="site-header__logo">
           <Logo />
         </Link>
 
         <nav aria-label="Primary" className="site-nav">
-          {nav.slice(1).map((n) => (
+          {nav.map((n) => (
             <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>
               {n.label}
             </Link>

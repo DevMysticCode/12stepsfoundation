@@ -96,7 +96,6 @@ body {
   text-rendering: optimizeLegibility;
   font-variant-numeric: lining-nums;
   font-feature-settings: 'lnum' 1;
-  padding-bottom: 76px; /* room for mobile sticky bar */
   overflow-x: clip;
 }
 img, svg { display: block; max-width: 100%; }
@@ -189,8 +188,10 @@ section { position: relative; }
 /* ---------- Header ---------- */
 .site-header { position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h); color: var(--charcoal); transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease), color 0.4s var(--ease); }
 body:has(.hero-dark) .site-header:not(.is-scrolled):not(.is-open) { color: var(--ivory); }
-.site-header.is-scrolled { background: rgba(245, 241, 232, 0.94); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); color: var(--charcoal); }
-.site-header.is-open { background: var(--forest-2); color: var(--ivory); }
+.site-header.is-scrolled { background: rgba(245, 241, 232, 0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); color: var(--charcoal); }
+/* A backdrop-filter turns the header into the containing block for its fixed children, which would squeeze the
+   full-screen menu into the 72px header once the page is scrolled. The open menu is opaque, so drop the blur. */
+.site-header.is-open { background: var(--forest-2); color: var(--ivory); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 .site-header__bar { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .site-header__logo { text-decoration: none; }
 .site-header__actions { display: flex; align-items: center; gap: 0.75rem; }
@@ -201,6 +202,13 @@ body:has(.hero-dark) .site-header:not(.is-scrolled):not(.is-open) { color: var(-
 .site-nav a:hover::after, .site-nav a[aria-current='page']::after { right: 0; height: 2px; background: var(--terra); }
 .site-nav a[aria-current='page'] { color: inherit; }
 body:has(.hero-dark) .site-header:not(.is-scrolled) .btn--accent { background: var(--terra); }
+
+/* Navigation feedback: a thin bar along the top edge while the next page loads. It waits 120ms before showing, so a
+   prefetched (instant) page change never flashes it, then eases towards the end without ever claiming to finish. */
+.route-progress { position: absolute; inset: 0 0 auto 0; z-index: 2; height: 3px; background: var(--terra); transform-origin: 0 50%; transform: scaleX(0); opacity: 0; pointer-events: none; animation: rp-show 0.2s 0.12s forwards, rp-grow 8s 0.12s cubic-bezier(0.08, 0.7, 0.2, 1) forwards; }
+@keyframes rp-show { to { opacity: 1; } }
+@keyframes rp-grow { to { transform: scaleX(0.92); } }
+@media (prefers-reduced-motion: reduce) { .route-progress { transform: scaleX(1); animation: rp-show 0.2s 0.12s forwards; } }
 
 .logo { display: inline-flex; align-items: center; gap: 0.7rem; }
 .logo__mark { border-radius: 50%; background: #fff; width: 44px; height: 44px; flex: none; }
@@ -233,13 +241,28 @@ body:has(.hero-dark) .site-header:not(.is-scrolled) .btn--accent { background: v
   .logo__sub { display: block; }
 }
 @media (min-width: 1040px) and (max-width: 1199px) { .site-nav { gap: 1.1rem; } .site-nav a { font-size: 0.88rem; } .logo__sub { display: none; } }
+/* Six links plus the call-to-action only just fit at the narrow end of desktop: tighten spacing, not text. */
+@media (min-width: 1040px) and (max-width: 1139px) { .site-header__bar { gap: 1rem; } .site-nav { gap: 0.85rem; } .site-nav a { font-size: 0.86rem; } .logo__name { font-size: 1.32rem; } }
 @media (max-width: 480px) { .logo__sub { display: none; } }
 
 /* ---------- Sticky mobile contact ---------- */
-.sticky-contact { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 1px; background: var(--forest-2); padding: 0 0 env(safe-area-inset-bottom); box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.14); }
-.sticky-contact__btn { display: flex; align-items: center; justify-content: center; min-height: 56px; background: var(--forest); color: var(--ivory); text-decoration: none; font-weight: 700; font-size: 0.92rem; }
-.sticky-contact__btn--primary { background: var(--terra); color: #1d1a15; }
-@media (min-width: 1040px) { .sticky-contact { display: none; } body { padding-bottom: 0; } }
+.quick-contact { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 max(1rem, env(safe-area-inset-left)) calc(1rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-right)); pointer-events: none; animation: qc-in 0.7s 0.5s var(--ease) both; }
+@keyframes qc-in { from { opacity: 0; transform: translateY(10px); } }
+/* One quiet tone for both: translucent forest glass, a hairline edge and a soft, low shadow. */
+.quick-contact__btn { pointer-events: auto; display: inline-flex; align-items: center; height: 50px; padding-inline: 14px; border-radius: 999px; background: rgba(27, 44, 38, 0.95); -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%); border: 1px solid rgba(245, 241, 232, 0.16); color: var(--ivory); text-decoration: none; box-shadow: 0 12px 28px -14px rgba(10, 20, 16, 0.55), 0 2px 6px rgba(10, 20, 16, 0.1); transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.35s var(--ease); -webkit-tap-highlight-color: transparent; }
+.quick-contact__btn--end { flex-direction: row-reverse; }
+.quick-contact__btn svg { width: 20px; height: 20px; flex: none; }
+.quick-contact__btn:active { transform: scale(0.95); }
+.quick-contact__btn:focus-visible { outline: 2px solid var(--terra-soft); outline-offset: 3px; }
+.quick-contact__label { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; font-size: 0.84rem; font-weight: 600; letter-spacing: 0.02em; transition: max-width 0.5s var(--ease), opacity 0.3s var(--ease), margin 0.5s var(--ease); }
+@media (min-width: 1040px) {
+  .quick-contact { padding: 0 1.5rem 1.5rem; }
+  .quick-contact__btn { height: 52px; padding-inline: 15px; }
+  .quick-contact__btn:hover, .quick-contact__btn:focus-visible { background: var(--forest-2); border-color: rgba(198, 139, 97, 0.55); }
+  .quick-contact__btn:hover .quick-contact__label, .quick-contact__btn:focus-visible .quick-contact__label { max-width: 11rem; opacity: 1; margin-left: 0.65rem; }
+  .quick-contact__btn--end:hover .quick-contact__label, .quick-contact__btn--end:focus-visible .quick-contact__label { margin-left: 0; margin-right: 0.65rem; }
+}
+@media (prefers-reduced-motion: reduce) { .quick-contact { animation: none; } .quick-contact__label { transition: none; } }
 
 /* ---------- Reveal & page transition ---------- */
 html.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
@@ -738,6 +761,8 @@ html.js .img-in.reveal.in .photo img { transform: none; }
 .site-footer__emergency a { color: var(--terra-soft); font-weight: 800; }
 .site-footer__legal { margin-top: var(--s-6); background: linear-gradient(var(--line-light), var(--line-light)) center top / calc(100% - 2 * var(--gutter)) 1px no-repeat; padding-block: var(--s-5) var(--s-7); display: grid; gap: var(--s-2); font-size: 0.82rem; color: var(--on-dark-muted); }
 .site-footer__legal p { margin: 0; }
+/* The floating contact buttons sit over the page's last lines: extend the footer so they never cover it. */
+.site-footer__legal { padding-bottom: calc(var(--s-7) + 74px + env(safe-area-inset-bottom)); }
 .site-footer__legal ul { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
 @media (min-width: 700px) { .site-footer__emergency { grid-template-columns: auto 1fr; gap: var(--s-4); align-items: baseline; } }
 /* Small phones: the long service names get the full width; the short Explore list splits into two columns */

@@ -223,15 +223,15 @@ export default function Families() {
             <figure className="ff-hero__media">
               <div className="ff-hero__frame">
                 <Image
-                  src="/images/office-conversation-1600.webp"
-                  alt="Two visitors seated in conversation with a member of the team at a desk in the centre’s office, faces blurred"
+                  src="/images/gathering-anniversary-1600.webp"
+                  alt="Residents and visitors gathered in the centre’s hall for a recovery anniversary, with balloons on the wall; faces blurred for privacy"
                   fill
                   preload
                   sizes="(max-width: 899px) calc(100vw - 2.5rem), 540px"
-                  style={{ objectFit: 'cover', objectPosition: '64% 72%' }}
+                  style={{ objectFit: 'cover', objectPosition: '85% 45%' }}
                 />
               </div>
-              <figcaption className="cap">A conversation in the centre’s office, Nayagarh. Faces blurred for privacy.</figcaption>
+              <figcaption className="cap">A Narcotics Anonymous recovery anniversary at the centre, November 2026. Faces blurred for privacy.</figcaption>
             </figure>
           </div>
 
@@ -405,12 +405,12 @@ export default function Families() {
         <div className="wrap ff-well__grid">
           <Reveal className="ff-well__media img-in">
             <Photo
-              src="/images/gathering-anniversary"
-              alt="Residents and visitors gathered in the centre’s hall for a recovery anniversary, with balloons on the wall; faces blurred for privacy"
+              src="/images/sharing-session"
+              alt="Residents and visitors seated together in the centre’s hall during a sharing session, some applauding"
               sizes="(max-width: 899px) calc(100vw - 2.5rem), 520px"
-              position="50% 40%"
+              position="50% 55%"
             />
-            <p className="cap">A Narcotics Anonymous recovery anniversary at the centre, November 2026. Faces blurred for privacy.</p>
+            <p className="cap">A sharing session in the centre’s hall, residents and visitors together.</p>
           </Reveal>
 
           <div className="ff-well__copy">
