@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { steps, stepsAttribution, principles } from '@/content/general';
 
 const W = 1000;
@@ -29,7 +29,7 @@ const LAST = steps.length - 1;
  * Keyboard: Tab to the pathway, then arrow keys / Home / End. All step panels are stacked
  * in one grid cell so the panel height never changes when switching (no layout shift).
  */
-export default function JourneyMap() {
+export default function JourneyMap({ footer }: { footer?: ReactNode } = {}) {
   const [active, setActive] = useState(0);
   const [visited, setVisited] = useState<Set<number>>(() => new Set([0]));
   const [announce, setAnnounce] = useState('');
@@ -157,11 +157,14 @@ export default function JourneyMap() {
         <p>{stepsAttribution.note}</p>
       </aside>
 
-      <div className="journey__principles">
-        <p className="journey__principles-label">On the 12 Steps board at our centre</p>
-        <ul aria-label="Principles displayed at the centre">
-          {principles.map((p) => <li key={p}>{p}</li>)}
-        </ul>
+      <div className={`journey__foot${footer ? ' journey__foot--split' : ''}`}>
+        <div className="journey__principles">
+          <p className="journey__principles-label">On the 12 Steps board at our centre</p>
+          <ul aria-label="Principles displayed at the centre">
+            {principles.map((p) => <li key={p}>{p}</li>)}
+          </ul>
+        </div>
+        {footer}
       </div>
     </div>
   );

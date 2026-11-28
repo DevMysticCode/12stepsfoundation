@@ -9,7 +9,10 @@
  */
 export const site = {
   name: '12Steps Foundation',
-  legalName: null as string | null, // TODO(client): registered legal name / registration number
+  legalName: null as string | null, // TODO(client): registered legal name
+  registration: null as string | null, // TODO(client): entity type + number (Trust / Society / Section 8), SMHA registration under MHCA 2017 if held
+  founded: null as string | null, // TODO(client): year the centre opened
+  team: null as string | null, // TODO(client): founder/director, visiting doctor (name, qualification), counsellors
   centreName: 'Nisha Nibarana Kendra',
   centreNameOdia: 'ନିଶା ନିବାରଣ କେନ୍ଦ୍ର',
   descriptor: 'Drug De-Addiction & Rehabilitation Centre',

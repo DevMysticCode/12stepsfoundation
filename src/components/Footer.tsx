@@ -19,27 +19,25 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="site-footer__links">
-          <nav aria-label="Footer" className="site-footer__col">
-            <h2>Explore</h2>
-            <ul>
-              {nav.map((n) => (
-                <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
-              ))}
-              <li><Link href="/recovery-stories">Recovery Stories</Link></li>
-            </ul>
-          </nav>
+        <nav aria-label="Footer" className="site-footer__col">
+          <h2>Explore</h2>
+          <ul>
+            {nav.map((n) => (
+              <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
+            ))}
+            <li><Link href="/recovery-stories">Recovery Stories</Link></li>
+          </ul>
+        </nav>
 
-          <nav aria-label="Services" className="site-footer__col">
-            <h2>Support</h2>
-            <ul>
-              {services.map((s) => (
-                <li key={s.slug}><Link href={serviceHref(s.slug)}>{s.title}</Link></li>
-              ))}
-              <li><Link href="/for-families">Family Counselling</Link></li>
-            </ul>
-          </nav>
-        </div>
+        <nav aria-label="Programs and services" className="site-footer__col">
+          <h2>Programs &amp; services</h2>
+          <ul>
+            {services.map((s) => (
+              <li key={s.slug}><Link href={serviceHref(s.slug)}>{s.title}</Link></li>
+            ))}
+            <li><Link href="/for-families">Family Counselling</Link></li>
+          </ul>
+        </nav>
 
         <div className="site-footer__contact">
           <h2>Contact</h2>

@@ -79,19 +79,21 @@ export function ClosingCta({ title = 'One conversation can be the beginning of a
     <section className="closing" aria-labelledby="closing-title">
       <div className="wrap closing__grid">
         <div className="closing__copy">
-          <Image src="/images/emblem.png" alt="" width={64} height={64} className="closing__mark" />
           <h2 id="closing-title" className="display">{title}</h2>
           <p className="lede">{text}</p>
+          <p className="closing__note">Free to enquire. Your call or message is treated in confidence.</p>
         </div>
         <div className="closing__panel">
           <p className="closing__label">Speak with our team</p>
-          <a href={telHref} className="closing__phone">{site.contact.phoneDisplay}</a>
+          <a href={telHref} className="closing__call">
+            <span className="closing__call-label">Call for Support</span>
+            <span className="closing__call-num">{site.contact.phoneDisplay}</span>
+          </a>
           <div className="closing__actions">
-            <a href={telHref} className="btn btn--accent btn--block">Call for Support</a>
-            <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="btn btn--ghost-light btn--block btn--noarrow">WhatsApp Us</a>
-            <Link href="/contact#get-help" className="btn btn--ghost-light btn--block btn--noarrow">Request a Callback</Link>
+            <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="btn btn--ghost-light btn--noarrow">WhatsApp Us</a>
+            <Link href="/contact#get-help" className="btn btn--ghost-light btn--noarrow">Request a Callback</Link>
           </div>
-          <p className="closing__note">Free to enquire. Your call or message is treated in confidence.</p>
+          <p className="closing__emergency">In a medical emergency, call <a href="tel:112">{site.emergency.number}</a>.</p>
         </div>
       </div>
     </section>

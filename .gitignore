@@ -4,3 +4,7 @@ node_modules
 .env*.local
 next-env.d.ts
 *.tsbuildinfo
+
+# Raw client photo batches (include unblurred originals; never commit)
+/12stepsfoundation/
+/12stepsfoundation.zip
