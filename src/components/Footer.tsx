@@ -1,14 +1,16 @@
 import Link from 'next/link';
 import { Logo } from './Header';
 import { nav, site, telHref, whatsappHref } from '@/config/site';
-import { services, serviceHref } from '@/content/services';
+import { serviceAreas } from '@/content/services';
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap site-footer__grid">
         <div className="site-footer__brand">
-          <Logo inverted />
+          <Link href="/" className="site-footer__logo" aria-label={`${site.name} home`}>
+            <Logo inverted />
+          </Link>
           <p className="site-footer__tagline">{site.tagline}</p>
           <p>
             A place to begin again. We offer compassionate, person-centred support for people affected by addiction, and for the
@@ -30,13 +32,12 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <nav aria-label="Programs and services" className="site-footer__col">
+        <nav aria-label="Programs and services" className="site-footer__col site-footer__col--services">
           <h2>Programs &amp; services</h2>
           <ul>
-            {services.map((s) => (
-              <li key={s.slug}><Link href={serviceHref(s.slug)}>{s.title}</Link></li>
+            {serviceAreas.map((s) => (
+              <li key={s.slug}><Link href={s.href}><span aria-hidden="true">{s.n}</span>{s.title}</Link></li>
             ))}
-            <li><Link href="/for-families">Family Counselling</Link></li>
           </ul>
         </nav>
 

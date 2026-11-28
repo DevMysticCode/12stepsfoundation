@@ -265,3 +265,78 @@ export const serviceIndex = [
 ] as { n: string; title: string; slug: string; href?: string }[];
 
 export const serviceHref = (slug: string) => (slug === 'for-families' ? '/for-families' : `/services/${slug}`);
+
+/* =========================================================
+   The eight service areas, in one place.
+   Seven have their own detail page above; Family Counselling &
+   Support lives on /for-families. Every list of services on the
+   site (Programs & Services, homepage, footer) reads from here.
+   ========================================================= */
+
+/** The eighth service area. Its detail content is the For Families page. */
+export const familyService = {
+  slug: 'for-families',
+  title: 'Family Counselling & Support',
+  kicker: 'Families',
+  summary: 'Guidance for the people who love someone with an addiction.',
+} as const;
+
+export type ServiceCategoryId = 'addiction' | 'medical' | 'continuing' | 'family';
+
+export type ServiceArea = {
+  n: string;
+  slug: string;
+  title: string;
+  kicker: string;
+  summary: string;
+  href: string;
+  /** Awaiting confirmation from the centre (mirrors `evidence: 'to-confirm'`). Always shown publicly. */
+  pending: boolean;
+  category: ServiceCategoryId;
+};
+
+/** Presentation groups for the eight services. `anchor` is the section on /services that explains the group. */
+export const serviceCategories: { id: ServiceCategoryId; letter: string; title: string; blurb: string; anchor: string; slugs: string[] }[] = [
+  {
+    id: 'addiction',
+    letter: 'A',
+    title: 'Addiction Recovery Support',
+    blurb: 'Support for people whose alcohol or drug use has become harmful, and for the families living alongside it.',
+    anchor: 'addiction-recovery',
+    slugs: ['alcohol-addiction-treatment', 'drug-addiction-treatment'],
+  },
+  {
+    id: 'medical',
+    letter: 'B',
+    title: 'Medical and Therapeutic Support',
+    blurb: 'Medical assessment, counselling and mental-health considerations: different kinds of help, each with its own purpose.',
+    anchor: 'medical-therapeutic',
+    slugs: ['detoxification-medical-support', 'counselling-therapy', 'mental-health-dual-diagnosis'],
+  },
+  {
+    id: 'continuing',
+    letter: 'C',
+    title: 'Continuing Recovery',
+    blurb: 'The routines, skills and support that help recovery hold beyond the first weeks.',
+    anchor: 'continuing-recovery',
+    slugs: ['relapse-prevention', 'rehabilitation-aftercare'],
+  },
+  {
+    id: 'family',
+    letter: 'D',
+    title: 'Family Support',
+    blurb: 'Information, guidance and care for the people who love someone with an addiction.',
+    anchor: 'family-support',
+    slugs: ['for-families'],
+  },
+];
+
+const categoryOf = (slug: string) => serviceCategories.find((c) => c.slugs.includes(slug))!.id;
+
+/** All eight service areas, in the order they have always been numbered (01–08). */
+export const serviceAreas: ServiceArea[] = [
+  ...services.map((s) => ({ slug: s.slug, title: s.title, kicker: s.kicker, summary: s.summary, pending: s.evidence === 'to-confirm' })),
+  { ...familyService, pending: false },
+].map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0'), href: serviceHref(s.slug), category: categoryOf(s.slug) }));
+
+export const serviceArea = (slug: string) => serviceAreas.find((s) => s.slug === slug)!;

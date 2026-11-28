@@ -5,7 +5,7 @@ import Reveal from '@/components/Reveal';
 import JourneyMap from '@/components/JourneyMap';
 import Faq from '@/components/Faq';
 import { ClosingCta, EmergencyNotice, Eyebrow, Photo } from '@/components/ui';
-import { serviceHref, services } from '@/content/services';
+import { familyService, serviceHref, services } from '@/content/services';
 import { familySigns, scheduleParts as dayParts } from '@/content/general';
 import { site, telHref, whatsappHref } from '@/config/site';
 
@@ -46,8 +46,8 @@ const serviceGroups = [
     label: 'Rebuilding life & family',
     items: [
       ...['rehabilitation-aftercare', 'relapse-prevention'].map(toRow),
-      // Same title and summary as the Programs & Services page uses for this entry.
-      { href: '/for-families', title: 'Family Counselling', summary: 'Guidance for the people who love someone with an addiction.', pending: false },
+      // The eighth service area, from the same central list as the Programs & Services page.
+      { href: serviceHref(familyService.slug), title: familyService.title, summary: familyService.summary, pending: false },
     ],
   },
 ];
