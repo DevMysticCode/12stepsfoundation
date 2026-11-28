@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent } from 'react';
-import { steps, principles } from '@/content/general';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { steps, stepsAttribution, principles } from '@/content/general';
 
 const W = 1000;
 const H = 280;
@@ -20,51 +20,73 @@ const pathFor = (p: typeof pts) =>
     return `${acc} C ${cx} ${prev.y}, ${cx} ${pt.y}, ${pt.x} ${pt.y}`;
   }, '');
 const fullPath = pathFor(pts);
+const pad = (n: number) => String(n).padStart(2, '0');
+const LAST = steps.length - 1;
 
 /**
- * Interactive presentation of the 12 steps along a winding (non-linear) path.
- * Step wording is intentionally empty until the centre supplies its approved text.
- * Keyboard: Tab to the steps, then arrow keys / Home / End to move between them.
+ * Interactive twelve-step pathway.
+ * Desktop: nodes sit on a winding path. Mobile: the same list becomes a swipeable strip.
+ * Keyboard: Tab to the pathway, then arrow keys / Home / End. All step panels are stacked
+ * in one grid cell so the panel height never changes when switching (no layout shift).
  */
 export default function JourneyMap() {
   const [active, setActive] = useState(0);
+  const [visited, setVisited] = useState<Set<number>>(() => new Set([0]));
+  const [announce, setAnnounce] = useState('');
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
-  const step = steps[active];
+  const strip = useRef<HTMLOListElement>(null);
 
   const go = (i: number, focus = false) => {
-    const n = Math.max(0, Math.min(steps.length - 1, i));
+    const n = Math.max(0, Math.min(LAST, i));
     setActive(n);
-    if (focus) btns.current[n]?.focus();
+    setVisited((v) => (v.has(n) ? v : new Set(v).add(n)));
+    setAnnounce(`Step ${n + 1} of ${steps.length}: ${steps[n].title}`);
+    if (focus) btns.current[n]?.focus({ preventScroll: true });
   };
 
+  // Keep the active step visible inside the mobile strip (scrolls the strip only, never the page)
+  useEffect(() => {
+    const list = strip.current;
+    const btn = btns.current[active];
+    if (!list || !btn || list.scrollWidth <= list.clientWidth) return;
+    const li = btn.parentElement as HTMLElement;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    list.scrollTo({ left: li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+  }, [active]);
+
   const onKey = (e: KeyboardEvent) => {
-    const map: Record<string, number> = { ArrowRight: active + 1, ArrowDown: active + 1, ArrowLeft: active - 1, ArrowUp: active - 1, Home: 0, End: steps.length - 1 };
+    const map: Record<string, number> = { ArrowRight: active + 1, ArrowDown: active + 1, ArrowLeft: active - 1, ArrowUp: active - 1, Home: 0, End: LAST };
     if (e.key in map) {
       e.preventDefault();
       go(map[e.key], true);
     }
   };
 
+  const state = (i: number) => (i === active ? 'is-active' : i < active || visited.has(i) ? 'is-visited' : 'is-upcoming');
+  const prev = steps[active - 1];
+  const next = steps[active + 1];
+
   return (
     <div className="journey">
-      <div className="journey__map" role="group" aria-label="The twelve steps. Choose a step to read about it." onKeyDown={onKey}>
+      <div className="journey__map" role="group" aria-label="The twelve steps. Use the arrow keys to move between steps." onKeyDown={onKey}>
         <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false" preserveAspectRatio="none">
           <path d={fullPath} className="journey__path" />
           {active > 0 && <path d={pathFor(pts.slice(0, active + 1))} className="journey__path journey__path--done" />}
         </svg>
-        <ol className="journey__nodes">
+        <ol className="journey__nodes" ref={strip}>
           {steps.map((s, i) => (
-            <li key={s.n} style={{ left: `${(pts[i].x / W) * 100}%`, top: `${(pts[i].y / H) * 100}%` }}>
+            <li key={s.n} style={{ ['--x' as string]: `${(pts[i].x / W) * 100}%`, ['--y' as string]: `${(pts[i].y / H) * 100}%` }}>
               <button
                 ref={(el) => { btns.current[i] = el; }}
                 type="button"
-                className={i === active ? 'is-active' : i < active ? 'is-past' : ''}
-                aria-pressed={i === active}
-                aria-label={`Step ${s.n}`}
+                className={`journey__node ${state(i)}`}
+                aria-current={i === active ? 'step' : undefined}
+                aria-label={`Step ${s.n}: ${s.title}${i !== active && visited.has(i) ? ' (viewed)' : ''}`}
                 tabIndex={i === active ? 0 : -1}
                 onClick={() => go(i)}
               >
-                {s.n}
+                <span className="journey__node-n" aria-hidden="true">{s.n}</span>
+                <span className="journey__node-theme" aria-hidden="true">{s.theme}</span>
               </button>
             </li>
           ))}
@@ -72,34 +94,68 @@ export default function JourneyMap() {
       </div>
 
       <div className="journey__panel">
-        <div className="journey__count" aria-hidden="true">
-          <span className="journey__num">{String(step.n).padStart(2, '0')}</span>
-          <span className="journey__of">of 12</span>
+        <p className="sr-only" aria-live="polite" aria-atomic="true">{announce}</p>
+        <div className="journey__slides">
+          {steps.map((s, i) => (
+            <article
+              key={s.n}
+              className={`journey__slide${i === active ? ' is-active' : ''}`}
+              aria-hidden={i !== active}
+              inert={i !== active}
+              aria-labelledby={`journey-step-${s.n}`}
+            >
+              <header className="journey__head">
+                <span className="journey__num" aria-hidden="true">{pad(s.n)}</span>
+                <div>
+                  <p className="journey__theme"><span className="sr-only">Step {s.n} of {steps.length}. </span>{s.theme}</p>
+                  <h3 id={`journey-step-${s.n}`} className="journey__title">{s.title}</h3>
+                </div>
+              </header>
+              <div className="journey__cols">
+                <p className="journey__desc">{s.description}</p>
+                <div className="journey__why">
+                  <p className="journey__label">Why this step matters</p>
+                  <p>{s.whyItMatters}</p>
+                </div>
+              </div>
+              <div className="journey__reflect">
+                <p className="journey__label">Reflection</p>
+                <p className="journey__question">{s.reflection}</p>
+              </div>
+            </article>
+          ))}
         </div>
-        <div className="journey__body" aria-live="polite">
-          <p className="journey__label">Step {step.n}</p>
-          {step.text ? (
-            <p className="journey__text">{step.text}</p>
-          ) : (
-            <p className="journey__text">
-              The wording and practice for each step is shared by the centre’s team directly, in conversation, at the right time for each person.
-            </p>
-          )}
-          {!step.text && (
-            <p className="journey__status">
-              <span className="tag tag--dark">To be confirmed</span>
-              Programme details for this step will be published here once supplied and verified by the centre.
-            </p>
-          )}
-        </div>
+
         <div className="journey__nav">
-          <div className="journey__bar" aria-hidden="true"><span style={{ width: `${((active + 1) / steps.length) * 100}%` }} /></div>
+          <div className="journey__progress">
+            <p className="journey__count" aria-hidden="true">Step <b>{active + 1}</b> of {steps.length}</p>
+            <div
+              className="journey__bar"
+              role="progressbar"
+              aria-label="Progress through the twelve steps"
+              aria-valuemin={1}
+              aria-valuemax={steps.length}
+              aria-valuenow={active + 1}
+              aria-valuetext={`Step ${active + 1} of ${steps.length}`}
+            >
+              <span style={{ transform: `scaleX(${(active + 1) / steps.length})` }} />
+            </div>
+          </div>
           <div className="journey__btns">
-            <button type="button" onClick={() => go(active - 1)} disabled={active === 0} aria-label="Previous step">← Previous</button>
-            <button type="button" onClick={() => go(active + 1)} disabled={active === steps.length - 1} aria-label="Next step">Next →</button>
+            <button type="button" onClick={() => go(active - 1)} disabled={!prev} aria-label={prev ? `Previous step: ${prev.n}, ${prev.title}` : 'Previous step'}>
+              <span aria-hidden="true">←</span> Previous
+            </button>
+            <button type="button" onClick={() => go(active + 1)} disabled={!next} aria-label={next ? `Next step: ${next.n}, ${next.title}` : 'Next step'}>
+              Next <span aria-hidden="true">→</span>
+            </button>
           </div>
         </div>
       </div>
+
+      <aside className="journey__source" aria-label="About these step descriptions">
+        <span className="tag tag--dark">{stepsAttribution.status}</span>
+        <p>{stepsAttribution.note}</p>
+      </aside>
 
       <div className="journey__principles">
         <p className="journey__principles-label">On the 12 Steps board at our centre</p>

@@ -20,12 +20,126 @@ export const schedule = [
 /** Principles shown on the "12 Steps" board at the centre. Full programme text to be supplied by the centre. */
 export const principles = ['Honesty', 'Hope', 'Faith', 'Courage', 'Change', 'Recovery'];
 
-/** The 12 steps: the actual wording and programme content must come from the centre. */
-export const steps = Array.from({ length: 12 }, (_, i) => ({
-  n: i + 1,
-  title: `Step ${i + 1}`,
-  text: null as string | null, // TODO(client): supply approved wording for each step
-}));
+/**
+ * The 12 steps: explanatory descriptions supplied for this project.
+ *
+ * These are a proposed, non-denominational, recovery-oriented adaptation written for this website.
+ * They are NOT the official wording of Alcoholics Anonymous or Narcotics Anonymous, and they do not
+ * state that the centre follows this framework. Edit the wording here only; every component reads from this list.
+ */
+export type RecoveryStep = {
+  n: number;
+  title: string;
+  theme: string;
+  description: string;
+  whyItMatters: string;
+  reflection: string;
+};
+
+export const steps: RecoveryStep[] = [
+  {
+    n: 1,
+    title: 'Acknowledging the Problem',
+    theme: 'Awareness',
+    description: 'Recognising that substance use has become difficult to control and is affecting one’s health, relationships or everyday life.',
+    whyItMatters: 'Recovery begins with honesty. Acknowledging the struggle helps a person understand that support is needed and that asking for help is a positive first step.',
+    reflection: 'What has become difficult to manage in my life?',
+  },
+  {
+    n: 2,
+    title: 'Finding Hope',
+    theme: 'Hope',
+    description: 'Becoming open to the possibility that change is achievable with the right support, guidance and commitment.',
+    whyItMatters: 'A difficult past does not have to define the future. Building hope allows a person to consider new possibilities and accept help from others.',
+    reflection: 'What could become possible if I accepted support?',
+  },
+  {
+    n: 3,
+    title: 'Choosing a New Direction',
+    theme: 'Commitment',
+    description: 'Making a conscious decision to work towards recovery and accept guidance throughout the process.',
+    whyItMatters: 'Recovery involves making choices that support healthier living. It also means learning to trust appropriate guidance rather than facing every challenge alone.',
+    reflection: 'What changes am I willing to begin making?',
+  },
+  {
+    n: 4,
+    title: 'Understanding Yourself',
+    theme: 'Self-reflection',
+    description: 'Looking honestly at personal experiences, behaviours, emotional patterns and situations that may contribute to substance use.',
+    whyItMatters: 'Understanding personal triggers, difficulties and strengths can help identify areas where change and support are needed. This process should be guided with compassion, not shame.',
+    reflection: 'Which patterns or situations make recovery difficult for me?',
+  },
+  {
+    n: 5,
+    title: 'Speaking with Honesty',
+    theme: 'Honesty',
+    description: 'Learning to speak openly about personal struggles, experiences and mistakes with an appropriate trusted person.',
+    whyItMatters: 'Sharing difficult experiences with a qualified counsellor or trusted support person can reduce isolation and create opportunities for understanding and growth.',
+    reflection: 'Who can I speak to honestly and safely?',
+  },
+  {
+    n: 6,
+    title: 'Becoming Ready for Change',
+    theme: 'Readiness',
+    description: 'Recognising habits and behaviours that need attention and becoming willing to work towards healthier alternatives.',
+    whyItMatters: 'Lasting change takes time. Recognising what needs to change is an important part of preparing for new habits, healthier decisions and personal growth.',
+    reflection: 'What habits am I ready to work on changing?',
+  },
+  {
+    n: 7,
+    title: 'Practising Humility',
+    theme: 'Acceptance',
+    description: 'Accepting that personal growth takes patience, learning and a willingness to seek help.',
+    whyItMatters: 'Nobody needs to have every answer. Being open to feedback, guidance and support helps develop patience and a more balanced approach to recovery.',
+    reflection: 'Where can I become more open to learning and support?',
+  },
+  {
+    n: 8,
+    title: 'Recognising the Impact',
+    theme: 'Responsibility',
+    description: 'Reflecting on how past behaviours may have affected relationships and other people.',
+    whyItMatters: 'Understanding the impact of past actions is an opportunity to develop empathy and take responsibility without allowing guilt or shame to define the future.',
+    reflection: 'How have my actions affected people around me?',
+  },
+  {
+    n: 9,
+    title: 'Making Amends Safely',
+    theme: 'Repair',
+    description: 'Considering appropriate ways to rebuild trust and repair relationships wherever it is safe and suitable.',
+    whyItMatters: 'Rebuilding relationships requires patience, accountability and respect for other people’s boundaries. Any attempt to make amends should be considered carefully, with professional guidance when appropriate.',
+    reflection: 'What is a safe and respectful way to take responsibility?',
+  },
+  {
+    n: 10,
+    title: 'Continuing Self-Reflection',
+    theme: 'Consistency',
+    description: 'Regularly reviewing personal choices, recognising mistakes and making healthier decisions moving forward.',
+    whyItMatters: 'Recovery is an ongoing process. Regular reflection helps a person notice warning signs, learn from setbacks and strengthen positive behaviours.',
+    reflection: 'What can I learn from my choices today?',
+  },
+  {
+    n: 11,
+    title: 'Finding Inner Balance',
+    theme: 'Mindfulness',
+    description: 'Developing regular practices that support emotional balance, awareness and a sense of purpose.',
+    whyItMatters: 'Reflection, meditation, prayer where personally meaningful, and other healthy grounding practices can help build awareness and emotional resilience.',
+    reflection: 'What helps me feel grounded and focused?',
+  },
+  {
+    n: 12,
+    title: 'Living and Sharing Recovery',
+    theme: 'Growth',
+    description: 'Continuing to practise healthy principles in everyday life and offering encouragement to others where appropriate.',
+    whyItMatters: 'Recovery can become part of a healthier way of living. Maintaining supportive connections, positive habits and personal responsibility helps sustain progress over time.',
+    reflection: 'How can I continue growing while contributing positively to others?',
+  },
+];
+
+/** Where the step wording comes from and its approval status. Shown separately from the step content. */
+export const stepsAttribution = {
+  status: 'Awaiting centre approval',
+  note: 'These descriptions are a proposed, non-denominational explanation of a twelve-step recovery journey, written for this website. They are not the official wording of Alcoholics Anonymous or Narcotics Anonymous, and they are awaiting review and approval by the centre.',
+};
 
 export const faqs = [
   {
