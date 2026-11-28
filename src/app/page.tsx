@@ -6,7 +6,7 @@ import JourneyMap from '@/components/JourneyMap';
 import Faq from '@/components/Faq';
 import { ClosingCta, EmergencyNotice, Eyebrow, Photo } from '@/components/ui';
 import { serviceHref, services } from '@/content/services';
-import { familySigns, schedule } from '@/content/general';
+import { familySigns, scheduleParts as dayParts } from '@/content/general';
 import { site, telHref, whatsappHref } from '@/config/site';
 
 export const metadata = pageMeta({
@@ -61,17 +61,6 @@ const featuredMoment = {
 const moments = [
   { src: '/images/yoga', time: '7:15 am', label: 'Yoga', alt: 'Residents practising a yoga pose together, faces blurred for privacy', position: '50% 32%' },
   { src: '/images/carrom', time: '12:00 pm', label: 'Indoor games', alt: 'Residents playing carrom together, faces blurred for privacy', position: '45% 60%' },
-];
-
-/** Groups the activity chart into parts of the day so the full schedule can be scanned at a glance. */
-const toMinutes = (t: string) => {
-  const [, h, m, ap] = t.match(/(\d+):(\d+)\s*(am|pm)/i) ?? [];
-  return ((Number(h) % 12) + (ap?.toLowerCase() === 'pm' ? 12 : 0)) * 60 + Number(m);
-};
-const dayParts = [
-  { name: 'Morning', items: schedule.filter((s) => toMinutes(s.time) < 12 * 60) },
-  { name: 'Afternoon', items: schedule.filter((s) => toMinutes(s.time) >= 12 * 60 && toMinutes(s.time) < 17 * 60) },
-  { name: 'Evening', items: schedule.filter((s) => toMinutes(s.time) >= 17 * 60) },
 ];
 
 const familyHelp = ['Understand addiction', 'Recognise the signs', 'Approach someone you love', 'Know what to expect from rehabilitation'];

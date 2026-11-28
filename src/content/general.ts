@@ -17,6 +17,28 @@ export const schedule = [
   { time: '11:00 pm', label: 'Lights off' },
 ];
 
+/** Minutes after midnight for a chart time such as "6:15 am". */
+export const toMinutes = (t: string) => {
+  const [, h, m, ap] = t.match(/(\d+):(\d+)\s*(am|pm)/i) ?? [];
+  return ((Number(h) % 12) + (ap?.toLowerCase() === 'pm' ? 12 : 0)) * 60 + Number(m);
+};
+
+/** 24-hour value for a <time dateTime> attribute, e.g. "06:15". */
+export const toDateTime = (t: string) => {
+  const mins = toMinutes(t);
+  return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+};
+
+/**
+ * The same schedule grouped into parts of the day (morning < 12 pm ≤ afternoon < 5 pm ≤ evening).
+ * Derived from `schedule`, so editing the list above updates every page that shows the routine.
+ */
+export const scheduleParts = [
+  { name: 'Morning', items: schedule.filter((s) => toMinutes(s.time) < 12 * 60) },
+  { name: 'Afternoon', items: schedule.filter((s) => toMinutes(s.time) >= 12 * 60 && toMinutes(s.time) < 17 * 60) },
+  { name: 'Evening', items: schedule.filter((s) => toMinutes(s.time) >= 17 * 60) },
+];
+
 /** Principles shown on the "12 Steps" board at the centre. Full programme text to be supplied by the centre. */
 export const principles = ['Honesty', 'Hope', 'Faith', 'Courage', 'Change', 'Recovery'];
 

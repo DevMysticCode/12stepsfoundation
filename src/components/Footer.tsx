@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Logo } from './Header';
-import { fullAddress, nav, site, telHref, whatsappHref } from '@/config/site';
+import { nav, site, telHref, whatsappHref } from '@/config/site';
 import { services, serviceHref } from '@/content/services';
 
 export default function Footer() {
@@ -9,6 +9,7 @@ export default function Footer() {
       <div className="wrap site-footer__grid">
         <div className="site-footer__brand">
           <Logo inverted />
+          <p className="site-footer__tagline">{site.tagline}</p>
           <p>
             A place to begin again. We offer compassionate, person-centred support for people affected by addiction, and for the
             families who love them.
@@ -19,7 +20,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav aria-label="Footer" className="site-footer__col">
+        <nav aria-label="Footer" className="site-footer__col site-footer__col--explore">
           <h2>Explore</h2>
           <ul>
             {nav.map((n) => (
@@ -41,16 +42,18 @@ export default function Footer() {
 
         <div className="site-footer__contact">
           <h2>Contact</h2>
+          <p className="site-footer__kicker">Call for support</p>
           <a href={telHref} className="site-footer__phone">{site.contact.phoneDisplay}</a>
           <ul className="site-footer__quick">
             <li><a href={whatsappHref()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
             <li><Link href="/contact#get-help">Request a callback</Link></li>
             {site.contact.email && <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>}
           </ul>
+          <p className="site-footer__kicker">Visit</p>
           <address>
             {site.centreName}<br />
-            {fullAddress()}<br />
-            {site.address.country}
+            {site.address.lines.join(', ')}<br />
+            {[site.address.locality, site.address.region, site.address.postalCode].filter(Boolean).join(', ')}, {site.address.country}
           </address>
           <a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="site-footer__map">Find us on the map</a>
           {site.social.length > 0 && (
@@ -65,7 +68,7 @@ export default function Footer() {
 
       <div className="wrap">
         <div className="site-footer__emergency" role="note">
-          <strong>Medical emergency?</strong>
+          <strong><span className="site-footer__emergency-mark" aria-hidden="true">!</span>Medical emergency?</strong>
           <p>
             If someone has overdosed, is having seizures or severe withdrawal, or is in danger of harming themselves, call{' '}
             <a href="tel:112">{site.emergency.number}</a> or go to the nearest hospital now. This website is not an emergency service.
