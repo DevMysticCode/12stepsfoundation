@@ -3,7 +3,7 @@ import { Logo } from './Header';
 import { nav, site, telHref, whatsappHref } from '@/config/site';
 import { serviceAreas } from '@/content/services';
 
-/** Short labels for the family guides in content/general.ts (resources), linked from every page. */
+/** Short labels for three of the family guides in content/general.ts. */
 const familyGuides = [
   { slug: 'signs-someone-needs-help', label: 'Signs a loved one may need help' },
   { slug: 'how-to-talk-to-a-loved-one', label: 'Talking to someone you love' },
@@ -40,7 +40,7 @@ export default function Footer() {
           <h2 className="site-footer__subhead">Family guides</h2>
           <ul>
             {familyGuides.map((g) => (
-              <li key={g.slug}><Link href={`/resources/${g.slug}`}>{g.label}</Link></li>
+              <li key={g.slug}><Link href={`/for-families/${g.slug}`}>{g.label}</Link></li>
             ))}
           </ul>
         </nav>
@@ -82,7 +82,7 @@ export default function Footer() {
 
       <div className="wrap">
         <div className="site-footer__emergency" role="note">
-          <strong><span className="site-footer__emergency-mark" aria-hidden="true">!</span>Medical emergency?</strong>
+          <strong>Medical emergency?</strong>
           <p>
             If someone has overdosed, is having seizures or severe withdrawal, or is in danger of harming themselves, call{' '}
             <a href="tel:112">{site.emergency.number}</a> or go to the nearest hospital now. This website is not an emergency service.

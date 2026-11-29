@@ -8,29 +8,16 @@ export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
 }
 
-export function Breadcrumbs({ trail, tone = 'light' }: { trail: { name: string; path: string }[]; tone?: 'light' | 'dark' }) {
-  const all = [{ name: 'Home', path: '/' }, ...trail];
-  return (
-    <>
-      <JsonLd data={breadcrumbJsonLd(all)} />
-      <nav aria-label="Breadcrumb" className={`crumbs crumbs--${tone}`}>
-        <ol>
-          {all.map((c, i) => (
-            <li key={c.path}>
-              {i < all.length - 1 ? <Link href={c.path}>{c.name}</Link> : <span aria-current="page">{c.name}</span>}
-            </li>
-          ))}
-        </ol>
-      </nav>
-    </>
-  );
+/** Breadcrumb structured data only; no visible trail is rendered above the hero. */
+export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[] }) {
+  return <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, ...trail])} />;
 }
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="eyebrow">{children}</p>;
 }
 
-/** Clearly distinguishes real centre photographs from representative imagery. */
+/** A centre photograph that fills its frame. The frame's aspect ratio comes from CSS unless `ratio` is given. */
 export function Photo({
   src, alt, sizes, caption, className = '', preload = false, ratio, position,
 }: {
@@ -51,6 +38,21 @@ export function Photo({
   );
 }
 
+/** Jump links to the chapters of a long page. */
+export function OnThisPage({ links }: { links: readonly { href: string; label: string }[] }) {
+  return (
+    <nav className="toc" aria-label="On this page">
+      <p className="label">On this page</p>
+      <ol>
+        {links.map((l) => (
+          <li key={l.href}><a href={l.href}>{l.label}</a></li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/** Short inline warning, used beside articles and service details. */
 export function EmergencyNotice({ compact = false }: { compact?: boolean }) {
   return (
     <aside className={`emergency${compact ? ' emergency--compact' : ''}`} role="note" aria-label="Medical emergency information">
@@ -64,17 +66,47 @@ export function EmergencyNotice({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function ContactActions({ light = false }: { light?: boolean }) {
+/** Full emergency section, shared by Programs & Services, For Families and Contact. */
+export function EmergencyPanel({ id = 'emergency', withStoppingNote = false }: { id?: string; withStoppingNote?: boolean }) {
   return (
-    <div className="actions">
-      <a href={telHref} className={`btn ${light ? 'btn--accent' : 'btn--primary'}`}>Call for Support</a>
-      <Link href="/contact#get-help" className={`btn ${light ? 'btn--ghost-light' : 'btn--ghost'}`}>Request a Callback</Link>
-      <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className={`btn ${light ? 'btn--ghost-light' : 'btn--ghost'}`}>WhatsApp Us</a>
-    </div>
+    <section id={id} className="sos section--compact" aria-labelledby={`${id}-title`}>
+      <div className="wrap">
+        <div className="sos__panel">
+          <a href="tel:112" className="sos__call" aria-label={`Call ${site.emergency.number}, ${site.emergency.label}`}>
+            <span className="sos__label">Medical emergency</span>
+            <span className="sos__num">{site.emergency.number}</span>
+            <span className="sos__what">{site.emergency.label}</span>
+          </a>
+          <div className="sos__body">
+            <h2 id={`${id}-title`} className="sos__title">In a medical emergency, do not wait for a callback.</h2>
+            <p>Call {site.emergency.number} or go to the nearest hospital straight away if someone:</p>
+            <ul className="sos__list">
+              <li>may have overdosed (unresponsive, very slow or noisy breathing, blue lips)</li>
+              <li>is having a seizure, has collapsed or has chest pain</li>
+              <li>has severe withdrawal (confusion, hallucinations, a very fast heart rate, or cannot keep fluids down)</li>
+              <li>is at risk of harming themselves. Stay with them until help arrives.</li>
+            </ul>
+            {withStoppingNote && (
+              <p className="sos__before">
+                <strong>Before stopping alcohol or sedatives.</strong> Stopping suddenly after heavy, long-term use can cause serious
+                withdrawal. Ask a doctor first.
+              </p>
+            )}
+            <p className="sos__fine">
+              This website and its forms are not an emergency service, and a callback may not be immediate. This is general safety
+              information and does not replace advice from a doctor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
-export function ClosingCta({ title = 'One conversation can be the beginning of a new life.', text = 'If you or someone you love is struggling, reaching out is a courageous first step. Our team is here to listen and help you understand the next steps.' }: { title?: string; text?: string }) {
+export function ClosingCta({
+  title = 'Start with a conversation.',
+  text = 'If you or someone you love is struggling, call or send us a message. We will listen, answer your questions and explain what could happen next.',
+}: { title?: string; text?: string }) {
   return (
     <section className="closing" aria-labelledby="closing-title">
       <div className="wrap closing__grid">
@@ -86,12 +118,12 @@ export function ClosingCta({ title = 'One conversation can be the beginning of a
         <div className="closing__panel">
           <p className="closing__label">Speak with our team</p>
           <a href={telHref} className="closing__call">
-            <span className="closing__call-label">Call for Support</span>
+            <span className="closing__call-label">Call</span>
             <span className="closing__call-num">{site.contact.phoneDisplay}</span>
           </a>
           <div className="closing__actions">
-            <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="btn btn--ghost-light btn--noarrow">WhatsApp Us</a>
-            <Link href="/contact#get-help" className="btn btn--ghost-light btn--noarrow">Request a Callback</Link>
+            <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="btn btn--ghost-light btn--noarrow">WhatsApp</a>
+            <Link href="/contact#get-help" className="btn btn--ghost-light btn--noarrow">Request a callback</Link>
           </div>
           <p className="closing__emergency">In a medical emergency, call <a href="tel:112">{site.emergency.number}</a>.</p>
         </div>

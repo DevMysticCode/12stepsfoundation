@@ -212,7 +212,8 @@ export const familySigns = [
   'Needing more of a substance to feel the same effect, or feeling unwell without it',
 ];
 
-export const resources = [
+/** Short guides for families, published at /for-families/<slug>. Clinical review by the centre is pending. */
+export const guides = [
   {
     slug: 'understanding-addiction',
     title: 'Understanding addiction as a health condition',

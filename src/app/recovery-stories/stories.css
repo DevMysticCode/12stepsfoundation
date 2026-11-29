@@ -1,0 +1,10 @@
+/* Recovery Stories. Imported by app/recovery-stories/page.tsx. */
+.st-promises { border-top: 1px solid var(--charcoal); }
+.st-promises li { display: grid; gap: var(--s-2); padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+.st-promises h3 { font-family: var(--font-display); font-size: clamp(1.4rem, 1.25rem + 0.6vw, 1.7rem); font-weight: 600; line-height: 1.2; }
+.st-promises p { margin: 0; color: var(--ink-soft); max-width: 34em; }
+.st-shared { padding-top: 0; }
+.st-invite { align-self: end; }
+.st-invite .actions { margin-top: 0; }
+.st-invite .note { margin: var(--s-4) 0 0; }
+.st-invite .note a { font-weight: 700; color: var(--forest); }

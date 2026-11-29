@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type TouchEvent } from 'react';
-import { steps, stepsAttribution, principles } from '@/content/general';
+import { steps, stepsAttribution } from '@/content/general';
 
 const W = 1000;
 const H = 280;
@@ -33,13 +33,10 @@ const LAST = steps.length - 1;
  */
 export default function JourneyMap({
   footer,
-  showPrinciples = true,
   programmeNote,
 }: {
   /** Optional action shown at the foot of the pathway (e.g. a link to the Approach page). */
   footer?: ReactNode;
-  /** The six principles from the board at the centre. Hidden where the page shows them in its own section. */
-  showPrinciples?: boolean;
   /** Second notice, about the centre's own programme, shown beside the wording notice. */
   programmeNote?: ReactNode;
 } = {}) {
@@ -95,7 +92,6 @@ export default function JourneyMap({
   const state = (i: number) => (i === active ? 'is-active' : visited.has(i) ? 'is-visited' : 'is-upcoming');
   const prev = steps[active - 1];
   const next = steps[active + 1];
-  const hasFoot = showPrinciples || Boolean(footer);
 
   return (
     <div className="journey">
@@ -200,19 +196,7 @@ export default function JourneyMap({
         )}
       </aside>
 
-      {hasFoot && (
-        <div className={`journey__foot${footer && showPrinciples ? ' journey__foot--split' : ''}`}>
-          {showPrinciples && (
-            <div className="journey__principles">
-              <p className="journey__principles-label">On the 12 Steps board at our centre</p>
-              <ul aria-label="Principles displayed at the centre">
-                {principles.map((p) => <li key={p}>{p}</li>)}
-              </ul>
-            </div>
-          )}
-          {footer}
-        </div>
-      )}
+      {footer && <div className="journey__foot">{footer}</div>}
     </div>
   );
 }

@@ -1,0 +1,132 @@
+/* Our Approach. Imported by app/approach/page.tsx.
+   Backgrounds: ivory hero, deep-forest twelve steps, ivory principles, sage "not linear",
+   sand daily routine, forest closing. */
+
+/* ---------- Hero ---------- */
+.ap-hero { background: var(--ivory); padding: calc(var(--header-h) + var(--s-6)) 0 var(--section-y-sm); }
+.ap-hero__grid { display: grid; gap: var(--s-5); }
+.ap-hero__title { max-width: 8.5em; font-size: clamp(2.9rem, 1.6rem + 5vw, 6.25rem); line-height: 0.98; }
+.ap-hero__intro .lede { margin: 0; }
+.ap-hero__intro .actions { margin-top: var(--s-6); }
+
+.ap-hero__media { margin: var(--s-5) 0 0; }
+.ap-hero__frame { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius-lg); background: var(--sage-soft); aspect-ratio: 4 / 3; }
+
+.ap-hero__media .cap { margin-top: var(--s-3); }
+
+@media (min-width: 700px) { .ap-hero__frame { aspect-ratio: 16 / 9; } }
+@media (min-width: 900px) {
+  .ap-hero { padding-top: calc(var(--header-h) + var(--s-7)); }
+  .ap-hero__grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: var(--col-gap); align-items: end; }
+  .ap-hero__head .eyebrow { margin-bottom: var(--s-5); }
+  .ap-hero__frame { aspect-ratio: 21 / 9; }
+  .ap-hero__media { margin-top: var(--s-6); }
+}
+
+/* ---------- Twelve steps ---------- */
+.ap-steps .sec-head .lede { max-width: 28em; }
+
+/* ---------- Six principles ---------- */
+.ap-words { background: var(--ivory); }
+.ap-words__grid { display: grid; gap: var(--s-7); }
+.ap-words .ap-words__intro { margin: var(--s-5) 0 0; color: var(--ink-soft); max-width: 22em; }
+.ap-words__list { border-top: 1px solid var(--line-strong); }
+.ap-word { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: var(--s-2) var(--s-4); align-items: baseline; padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+.ap-word__n { font-size: var(--fs-label); letter-spacing: 0.12em; font-weight: 700; color: var(--terra-ink); font-variant-numeric: tabular-nums; }
+.ap-word__t { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.4rem, 1.7rem + 2.8vw, 4rem); line-height: 1; letter-spacing: -0.02em; color: var(--forest); }
+.ap-word p { grid-column: 2; margin: 0; color: var(--ink-soft); line-height: 1.6; max-width: 26em; text-wrap: pretty; }
+@media (min-width: 700px) {
+  .ap-word { grid-template-columns: 3rem minmax(0, 0.95fr) minmax(0, 1.05fr); column-gap: var(--s-6); align-items: center; padding: var(--s-6) 0; }
+  .ap-word p { grid-column: 3; }
+}
+@media (min-width: 1000px) {
+  .ap-words__grid { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: var(--col-gap); }
+  .ap-words__head { position: sticky; top: calc(var(--header-h) + var(--s-7)); align-self: start; }
+}
+
+/* ---------- Recovery is not linear ---------- */
+.ap-path { background: var(--sage-soft); }
+.ap-path__grid { display: grid; gap: var(--s-8); }
+.ap-path__copy p { color: var(--ink-soft); max-width: 34em; }
+.ap-path .ap-path__lead { margin: var(--s-5) 0 var(--s-6); font-family: var(--font-display); font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem); line-height: 1.3; color: var(--charcoal); max-width: 21em; text-wrap: pretty; }
+.ap-path__needs { margin-bottom: var(--s-5); border-top: 1px solid rgba(38, 61, 53, 0.28); max-width: 34em; }
+.ap-path__needs li { position: relative; padding: var(--s-3) 0 var(--s-3) var(--s-6); border-bottom: 1px solid rgba(38, 61, 53, 0.16); line-height: 1.5; color: var(--charcoal); }
+.ap-path__needs li::before { content: ''; position: absolute; left: 0.2rem; top: calc(var(--s-3) + 0.45em); width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 1.5px solid var(--terra-ink); }
+.ap-path .ap-path__why { font-weight: 600; color: var(--forest); }
+
+.ap-path__visual { margin: 0; padding: var(--s-5); background: var(--paper); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.ap-route { position: relative; aspect-ratio: 4 / 5; }
+.ap-route__draw { position: absolute; inset: 0 auto 0 0; width: 38%; }
+.ap-route__draw svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ap-route__line { fill: none; stroke: var(--forest); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ap-route__line--pause { stroke: var(--terra-ink); stroke-dasharray: 1 6; stroke-width: 2.5; }
+.ap-route__line--open { stroke: var(--forest); stroke-dasharray: 2 6; opacity: 0.5; }
+.ap-route__dot { position: absolute; left: var(--x); top: var(--y); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--paper); border: 2px solid var(--forest); }
+.ap-route__dot--start { background: var(--forest); }
+.ap-route__dot--pause { border-color: var(--terra-ink); }
+.ap-route__dot--back { background: var(--terra); border-color: var(--terra); box-shadow: 0 0 0 5px rgba(198, 139, 97, 0.22); }
+.ap-route__labels { position: absolute; inset: 0 0 0 44%; }
+.ap-route__labels li { position: absolute; left: 0; right: 0; top: var(--y); transform: translateY(-0.72em); display: grid; gap: 0.1rem; line-height: 1.3; }
+.ap-route__labels li::before { content: ''; position: absolute; right: calc(100% + 0.5rem); top: 0.72em; width: 1.25rem; height: 1px; background: var(--line-strong); }
+.ap-route__labels strong { font-family: var(--font-display); font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem); font-weight: 600; color: var(--charcoal); }
+.ap-route__labels span { font-size: var(--fs-xs); color: var(--ink-muted); }
+.ap-route__labels li.is-back strong { color: var(--terra-ink); }
+.ap-route__cap { margin-top: var(--s-5); padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: var(--fs-xs); line-height: 1.5; color: var(--ink-muted); }
+/* The route draws itself in when the figure scrolls into view */
+html.js .ap-path__visual.reveal .ap-route__draw svg { clip-path: inset(0 0 100% 0); transition: clip-path 1.6s var(--ease) 0.3s; }
+html.js .ap-path__visual.reveal.in .ap-route__draw svg { clip-path: inset(0 0 0 0); }
+html.js .ap-path__visual.reveal :is(.ap-route__dot, .ap-route__labels li) { opacity: 0; transition: opacity 0.5s var(--ease); transition-delay: calc(0.45s + var(--i) * 0.22s); }
+html.js .ap-path__visual.reveal.in :is(.ap-route__dot, .ap-route__labels li) { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  html.js .ap-path__visual.reveal .ap-route__draw svg { clip-path: none; }
+  html.js .ap-path__visual.reveal :is(.ap-route__dot, .ap-route__labels li) { opacity: 1; }
+}
+@media (min-width: 560px) and (max-width: 759px) { .ap-path__visual { max-width: 460px; } }
+@media (min-width: 760px) { .ap-path__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--s-7); align-items: center; } }
+@media (min-width: 900px) {
+  .ap-path__grid { gap: var(--col-gap); }
+  .ap-path__visual { padding: var(--s-7) var(--s-7) var(--s-5); }
+  .ap-route { aspect-ratio: 5 / 6; }
+}
+
+/* ---------- Daily routine ---------- */
+.ap-day { background: var(--ivory-2); }
+.ap-day .ap-day__note { margin: 0; font-size: var(--fs-sm); line-height: 1.6; color: var(--ink-soft); max-width: 34em; }
+.ap-day__note .tag { margin: 0 var(--s-3) var(--s-2) 0; vertical-align: 0.1em; }
+
+/* Shape of the day: three proportional bands with a tick for every activity */
+.ap-dayline { display: none; }
+.ap-dayline__track { position: relative; display: grid; grid-template-columns: var(--cols); gap: 3px; height: 8px; }
+.ap-dayline__seg { border-radius: 4px; }
+.ap-dayline__seg--morning { background: var(--sage); }
+.ap-dayline__seg--afternoon { background: var(--terra); }
+.ap-dayline__seg--evening { background: var(--forest); }
+.ap-dayline__track i { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--forest-2); }
+.ap-dayline__times { position: relative; display: grid; grid-template-columns: var(--cols); margin-top: var(--s-3); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.ap-dayline__end { position: absolute; right: 0; top: 0; }
+@media (min-width: 760px) { .ap-dayline { display: block; margin-bottom: var(--s-7); } }
+
+.ap-day__parts { display: grid; gap: var(--grid-gap); align-items: start; }
+.ap-day__part { position: relative; padding: var(--s-5) var(--s-5) var(--s-3); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+.ap-day__part::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; }
+.ap-day__part--morning::before { background: var(--sage); }
+.ap-day__part--afternoon::before { background: var(--terra); }
+.ap-day__part--evening::before { background: var(--forest); }
+.ap-day__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-1) var(--s-3); padding-bottom: var(--s-4); margin-bottom: var(--s-2); border-bottom: 1px solid var(--line-strong); }
+.ap-day__name { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; line-height: 1.1; color: var(--forest); }
+.ap-day__range { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Vertical timeline inside each part */
+.ap-day__list { position: relative; }
+.ap-day__list::before { content: ''; position: absolute; left: 4px; top: 1.2rem; bottom: 1.2rem; width: 1px; background: var(--line-strong); }
+.ap-day__list li { position: relative; display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); gap: var(--s-3); padding: 0.7rem 0 0.7rem var(--s-5); font-size: 0.97rem; line-height: 1.45; }
+.ap-day__list li + li { border-top: 1px solid var(--line); }
+.ap-day__list li::before { content: ''; position: absolute; left: 0; top: 1.05rem; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--terra-ink); }
+.ap-day__list time { font-weight: 700; font-size: 0.88rem; color: var(--terra-ink); font-variant-numeric: tabular-nums; }
+/* Tablet + desktop: one timetable board, three columns divided by hairlines */
+@media (min-width: 760px) {
+  .ap-day__parts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; align-items: stretch; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; }
+  .ap-day__part { background: none; border: 0; border-radius: 0; }
+  .ap-day__part + .ap-day__part { border-left: 1px solid var(--line); }
+}
+@media (min-width: 760px) and (max-width: 1099px) { .ap-day__list li { grid-template-columns: 1fr; gap: 0; } }
+@media (min-width: 1100px) { .ap-day__part { padding: var(--s-6) var(--s-6) var(--s-4); } }

@@ -1,10 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { pageMeta } from '@/lib/seo';
-import { Breadcrumbs, ClosingCta, Eyebrow } from '@/components/ui';
+import { Breadcrumbs, ClosingCta, Eyebrow, OnThisPage } from '@/components/ui';
 import JourneyMap from '@/components/JourneyMap';
 import Reveal from '@/components/Reveal';
-import { schedule, scheduleParts, steps, toDateTime, toMinutes } from '@/content/general';
+import { schedule, scheduleParts, toDateTime, toMinutes } from '@/content/general';
+import './approach.css';
 
 export const metadata = pageMeta({
   title: 'Our 12-Step Recovery Approach',
@@ -14,7 +15,7 @@ export const metadata = pageMeta({
   image: '/images/sharing-session-1600.webp',
 });
 
-/** The six principles on the 12 Steps board at the centre, with the page's existing descriptions. */
+/** The six principles on the 12 Steps board at the centre. */
 const pillars = [
   ['Honesty', 'Telling the truth about what is happening, first to yourself, then to others, is where change usually begins.'],
   ['Hope', 'Believing that things can be different, even when it is hard to see how.'],
@@ -26,7 +27,7 @@ const pillars = [
 
 const onThisPage = [
   { href: '#steps', label: 'The twelve steps' },
-  { href: '#principles', label: 'Six words' },
+  { href: '#principles', label: 'Six principles' },
   { href: '#not-linear', label: 'Not a straight line' },
   { href: '#daily-rhythm', label: 'Daily rhythm' },
 ];
@@ -36,12 +37,12 @@ const onThisPage = [
  * Labels restate the section's own text (forward, pause, step back, support needed next); they are not programme stages.
  */
 const route = [
-  { x: 30, y: 4, kind: 'start', label: 'Reaching out', sub: 'A courageous first step' },
+  { x: 30, y: 4, kind: 'start', label: 'Reaching out', sub: 'Often the hardest part' },
   { x: 70, y: 22, kind: 'go', label: 'Moving forward', sub: 'At a pace that is theirs' },
   { x: 46, y: 39, kind: 'pause', label: 'A pause', sub: 'Progress can slow' },
   { x: 68, y: 58, kind: 'back', label: 'A step back', sub: 'Not a failure. Information.' },
   { x: 28, y: 74, kind: 'go', label: 'Support adjusts', sub: 'What is needed next' },
-  { x: 62, y: 90, kind: 'go', label: 'Forward again', sub: 'The journey continues' },
+  { x: 62, y: 90, kind: 'go', label: 'Forward again', sub: 'Recovery continues' },
 ] as const;
 
 /** Shape of the day: each part's share of the waking day, and where each activity falls on it. */
@@ -54,17 +55,16 @@ const partBounds = scheduleParts.map((p, i) => {
   const to = nextPart ? toMinutes(nextPart.items[0].time) : DAY_END;
   return { name: p.name, share: to - from };
 });
-
-/** A tiny sun-position mark per part of the day (decorative). */
-const sunX = [22, 50, 78];
+const dayColumns = partBounds.map((b) => `${b.share}fr`).join(' ');
 
 export default function Approach() {
   return (
     <>
-      {/* A. HERO: editorial headline, one primary action, on-page navigation and a wide photograph with a twelve-step trail */}
+      <Breadcrumbs trail={[{ name: 'Our Approach', path: '/approach' }]} />
+
+      {/* Hero */}
       <section className="ap-hero" aria-labelledby="ap-hero-title">
         <div className="wrap">
-          <Breadcrumbs trail={[{ name: 'Our Approach', path: '/approach' }]} />
           <div className="ap-hero__grid">
             <div className="ap-hero__head">
               <Eyebrow>Our approach</Eyebrow>
@@ -81,14 +81,7 @@ export default function Approach() {
             </div>
           </div>
 
-          <nav className="ap-toc" aria-label="On this page">
-            <p className="label">On this page</p>
-            <ol>
-              {onThisPage.map((l, i) => (
-                <li key={l.href}><a href={l.href}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{l.label}</a></li>
-              ))}
-            </ol>
-          </nav>
+          <OnThisPage links={onThisPage} />
 
           <figure className="ap-hero__media">
             <div className="ap-hero__frame">
@@ -100,47 +93,40 @@ export default function Approach() {
                 sizes="(max-width: 1240px) calc(100vw - 2.5rem), 1144px"
                 style={{ objectFit: 'cover', objectPosition: '50% 58%' }}
               />
-              <div className="ap-hero__trail" aria-hidden="true">
-                <p>Twelve steps <span>·</span> one at a time</p>
-                <ol>
-                  {steps.map((s) => <li key={s.n} style={{ ['--i' as string]: s.n }}>{s.n}</li>)}
-                </ol>
-              </div>
             </div>
             <figcaption className="cap">A sharing session at the centre. Shown with the consent of those pictured.</figcaption>
           </figure>
         </div>
       </section>
 
-      {/* B. THE TWELVE STEPS: the centrepiece. Shared component and content source with the homepage. */}
+      {/* The twelve steps (shared with the homepage) */}
       <section id="steps" className="approach ap-steps section on-dark on-dark--deep" aria-labelledby="steps-title">
         <div className="wrap">
           <div className="sec-head sec-head--split">
             <Reveal>
-              <Eyebrow>The twelve-step journey</Eyebrow>
-              <h2 id="steps-title" className="h2">The twelve steps, <em>and why they are not a straight line.</em></h2>
+              <Eyebrow>The twelve steps</Eyebrow>
+              <h2 id="steps-title" className="h2">Read each step <em>at your own pace.</em></h2>
             </Reveal>
             <Reveal delay={120}>
               <p className="lede">
-                Select any step to read what it means, why it can matter and a question to reflect on. Take them in order, or at your own
-                pace.
+                Select a step to read what it means, why it can matter and a question to reflect on. Take them in order, or move between
+                them freely.
               </p>
             </Reveal>
           </div>
           <JourneyMap
-            showPrinciples={false}
             programmeNote="The centre’s specific 12-step methodology and the wording of each step are to be supplied by the centre and verified before publication. Nothing here describes a method the centre has not confirmed."
           />
         </div>
       </section>
 
-      {/* C. SIX WORDS: an editorial index of the six principles, each set large */}
+      {/* The six principles */}
       <section id="principles" className="ap-words section" aria-labelledby="words-title">
         <div className="wrap ap-words__grid">
           <Reveal className="ap-words__head">
             <Eyebrow>Principles displayed at our centre</Eyebrow>
             <h2 id="words-title" className="h2">Six words we <em>return to.</em></h2>
-            <p className="ap-words__intro">The six principles named on the 12 Steps board in our hall. Simple words, returned to again and again.</p>
+            <p className="ap-words__intro">The six principles named on the 12 Steps board in our hall.</p>
           </Reveal>
           <ol className="ap-words__list">
             {pillars.map(([t, d], i) => (
@@ -154,11 +140,11 @@ export default function Approach() {
         </div>
       </section>
 
-      {/* D. RECOVERY IS NOT LINEAR: copy beside an illustrated, winding route */}
+      {/* Recovery is not linear */}
       <section id="not-linear" className="ap-path section" aria-labelledby="path-title">
         <div className="wrap ap-path__grid">
           <Reveal className="ap-path__copy">
-            <Eyebrow>Every journey is different</Eyebrow>
+            <Eyebrow>Every person is different</Eyebrow>
             <h2 id="path-title" className="h2">Recovery is <em>not linear.</em></h2>
             <p className="ap-path__lead">
               People move forward, pause, and sometimes step back. A setback is not a failure. It is information about what support is
@@ -204,7 +190,7 @@ export default function Approach() {
         </div>
       </section>
 
-      {/* E. A SHARED DAILY RHYTHM: the activity chart, grouped into three parts of the day */}
+      {/* Daily routine, from the activity chart at the centre */}
       <section id="daily-rhythm" className="ap-day section" aria-labelledby="day-title">
         <div className="wrap">
           <div className="sec-head sec-head--split">
@@ -221,15 +207,15 @@ export default function Approach() {
           </div>
 
           <Reveal className="ap-dayline">
-            <div aria-hidden="true">
-            <div className="ap-dayline__track" style={{ gridTemplateColumns: partBounds.map((b) => `${b.share}fr`).join(' ') }}>
-              {partBounds.map((b) => <span key={b.name} className={`ap-dayline__seg ap-dayline__seg--${b.name.toLowerCase()}`} />)}
-              {schedule.map((s) => <i key={s.time + s.label} style={{ left: `${dayPos(s.time)}%` }} />)}
-            </div>
-            <div className="ap-dayline__times" style={{ gridTemplateColumns: partBounds.map((b) => `${b.share}fr`).join(' ') }}>
-              {scheduleParts.map((p) => <span key={p.name}>{p.items[0].time}</span>)}
-              <span className="ap-dayline__end">{schedule[schedule.length - 1].time}</span>
-            </div>
+            <div aria-hidden="true" style={{ ['--cols' as string]: dayColumns }}>
+              <div className="ap-dayline__track">
+                {partBounds.map((b) => <span key={b.name} className={`ap-dayline__seg ap-dayline__seg--${b.name.toLowerCase()}`} />)}
+                {schedule.map((s) => <i key={s.time + s.label} style={{ left: `${dayPos(s.time)}%` }} />)}
+              </div>
+              <div className="ap-dayline__times">
+                {scheduleParts.map((p) => <span key={p.name}>{p.items[0].time}</span>)}
+                <span className="ap-dayline__end">{schedule[schedule.length - 1].time}</span>
+              </div>
             </div>
           </Reveal>
 
@@ -237,11 +223,6 @@ export default function Approach() {
             {scheduleParts.map((p, i) => (
               <Reveal key={p.name} className={`ap-day__part ap-day__part--${p.name.toLowerCase()}`} delay={i * 90}>
                 <h3 className="ap-day__head">
-                  <svg className="ap-day__sun" viewBox="0 0 100 44" aria-hidden="true" focusable="false">
-                    <path d="M 6 40 Q 50 -10, 94 40" />
-                    <line x1="0" y1="40" x2="100" y2="40" />
-                    <circle cx={sunX[i]} cy={i === 1 ? 15 : 27} r="6" />
-                  </svg>
                   <span className="ap-day__name">{p.name}</span>
                   <span className="sr-only">, </span>
                   <span className="ap-day__range">{p.items[0].time} – {p.items[p.items.length - 1].time}</span>

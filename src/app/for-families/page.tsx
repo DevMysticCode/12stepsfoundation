@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
 import { pageMeta } from '@/lib/seo';
-import { Breadcrumbs, ClosingCta, Eyebrow, Photo } from '@/components/ui';
+import { Breadcrumbs, ClosingCta, EmergencyPanel, Eyebrow, OnThisPage, Photo } from '@/components/ui';
 import Reveal from '@/components/Reveal';
 import Faq from '@/components/Faq';
-import { familySigns, faqs, resources } from '@/content/general';
+import { familySigns, faqs, guides } from '@/content/general';
 import { site, telHref, whatsappHref } from '@/config/site';
+import './for-families.css';
 
 export const metadata = pageMeta({
   title: 'Family Support for Addiction',
@@ -21,12 +21,12 @@ export const metadata = pageMeta({
    and family guides in content/general.ts, and the Programs & Services page.
    Nothing here names staff, qualifications, facilities, durations, admission
    rules or outcomes, and nothing suggests a family can make someone recover.
-   MEDICAL SAFETY WORDING (the conversation-guide safety note and the emergency
-   panel) is restated from the existing FAQ and guides; it still needs review by
+   MEDICAL SAFETY WORDING (the conversation-guide safety note and the shared
+   emergency panel) is restated from the existing FAQ and guides; it still needs review by
    a qualified medical professional before launch.
    --------------------------------------------------------------------------- */
 
-const guide = (slug: string) => resources.find((r) => r.slug === slug)!;
+const guide = (slug: string) => guides.find((g) => g.slug === slug)!;
 const faq = (start: string) => faqs.find((f) => f.q.startsWith(start))!;
 
 /** Recognising the signs: the seven existing signs, grouped under plain category labels. */
@@ -43,63 +43,36 @@ signGroups[signGroups.length - 1].items.push(...ungrouped);
 
 /** Approaching someone you love: the five existing recommendations, each with a short heading. */
 const talkSteps = [
-  { icon: 'clock', title: 'Choose a calm moment', text: 'Pick a calm moment when they are sober and you are not angry.' },
-  { icon: 'talk', title: 'Speak from care, not blame', text: 'Say what you have noticed and how you feel, rather than accusing.' },
-  { icon: 'ear', title: 'Listen, and be patient', text: 'Listen. Expect defensiveness and be ready to try again another day.' },
-  { icon: 'path', title: 'Offer one next step', text: 'Offer a concrete next step, such as speaking to someone together.' },
-  { icon: 'shield', title: 'Keep your word', text: 'Avoid threats you will not carry out.' },
+  { title: 'Choose a calm moment', text: 'Pick a calm moment when they are sober and you are not angry.' },
+  { title: 'Speak from care, not blame', text: 'Say what you have noticed and how you feel, rather than accusing.' },
+  { title: 'Listen, and be patient', text: 'Listen. Expect defensiveness and be ready to try again another day.' },
+  { title: 'Offer one next step', text: 'Offer a concrete next step, such as speaking to someone together.' },
+  { title: 'Keep your word', text: 'Avoid threats you will not carry out.' },
 ] as const;
 
 /** What to expect when you call: the four existing stages. */
 const expect = [
-  { icon: 'phone', title: 'A listening first call', text: 'Tell us what is happening in your own words. You do not need medical terms or a decision.' },
-  { icon: 'info', title: 'Honest information', text: 'What addiction is, what treatment can and cannot do, and what options may exist for your situation.' },
-  { icon: 'assess', title: 'Individual assessment', text: 'The right plan depends on the person. It is confirmed after assessment by the centre’s team, not decided in advance.' },
-  { icon: 'people', title: 'Your role, explained', text: 'How family can support recovery without carrying all of it, and how to look after yourself too.' },
+  { title: 'A listening first call', text: 'Tell us what is happening in your own words. You do not need medical terms or a decision.' },
+  { title: 'Honest information', text: 'What addiction is, what treatment can and cannot do, and what options may exist for your situation.' },
+  { title: 'Individual assessment', text: 'The right plan depends on the person. It is confirmed after assessment by the centre’s team, not decided in advance.' },
+  { title: 'Your role, explained', text: 'How family can support recovery without carrying all of it, and how to look after yourself too.' },
 ] as const;
 
 /** Family wellbeing. Source: "Looking after yourself as a family member" and "How to talk to someone you love". */
 const wellbeing = [
   {
-    icon: 'heart',
     title: 'Your wellbeing matters too.',
     text: 'Living with someone’s addiction can bring fear, anger, exhaustion, guilt and grief, often all at once. These feelings are normal. Try to keep some routine for yourself: sleep, meals, time outside, and people you can talk to honestly.',
   },
   {
-    icon: 'boundary',
     title: 'Healthy boundaries are important.',
     text: 'It is possible to love someone and still set limits. Being clear about what you can and cannot do, without blame, is not abandonment.',
   },
   {
-    icon: 'hand',
     title: 'Seeking support is not a failure.',
     text: 'You can ask for guidance from the centre even if your loved one is not yet ready. Support for families is a valid reason to get in touch.',
   },
 ] as const;
-
-/** What you can do today: four practical actions, each pointing to where the detail lives. */
-const today = [
-  {
-    title: 'Notice and understand what is happening',
-    text: 'Note the changes you have seen and when they began. Remember that no single sign proves addiction.',
-    link: { href: '/resources/signs-someone-needs-help', label: 'Read about the signs' },
-  },
-  {
-    title: 'Choose a calm time to communicate',
-    text: 'Wait for a quiet moment when they are sober and you are both calm, not the middle of an argument.',
-    link: { href: '#talking', label: 'See the conversation guide' },
-  },
-  {
-    title: 'Seek appropriate professional guidance',
-    text: 'Call, send a WhatsApp message or request a callback. You do not need certainty, or their agreement, to ask.',
-    link: { href: '/contact#get-help', label: 'Request a callback' },
-  },
-  {
-    title: 'Take care of your own wellbeing',
-    text: 'Keep some routine for yourself, and talk honestly with someone you trust about how you are coping.',
-    link: { href: '/resources/looking-after-yourself-as-a-family-member', label: 'Read the self-care guide' },
-  },
-];
 
 /** Myths and misunderstandings. Each "understanding" restates the existing guides and FAQ. */
 const myths = [
@@ -125,12 +98,12 @@ const myths = [
   },
 ];
 
-/** Guides for families: the four existing articles. The self-care guide is featured. */
+/** Guides for families. The self-care guide is featured; "Understanding addiction" is linked from its own section. */
 const featured = guide('looking-after-yourself-as-a-family-member');
 const supporting = [
-  { r: guide('signs-someone-needs-help'), label: 'Recognising', icon: 'eye' },
-  { r: guide('how-to-talk-to-a-loved-one'), label: 'Communication', icon: 'talk' },
-  { r: guide('what-to-expect-in-rehabilitation'), label: 'Rehabilitation', icon: 'door' },
+  { g: guide('signs-someone-needs-help'), label: 'Recognising' },
+  { g: guide('how-to-talk-to-a-loved-one'), label: 'Communication' },
+  { g: guide('what-to-expect-in-rehabilitation'), label: 'Rehabilitation' },
 ];
 
 /** Common questions: five ordinary questions. The emergency question is answered in its own panel below. */
@@ -145,53 +118,27 @@ const familyFaqs = [
 ];
 
 const chapters = [
-  ['#signs', 'Recognising the signs'],
-  ['#understanding', 'Understanding addiction'],
-  ['#talking', 'Talking with them'],
-  ['#calling', 'When you call'],
-  ['#wellbeing', 'Your wellbeing'],
-  ['#guides', 'Guides'],
-  ['#questions', 'Questions'],
-] as const;
-
-/* ---------- Small line icons (decorative; always paired with visible text) ---------- */
-const iconPaths: Record<string, ReactNode> = {
-  phone: <path d="M5 3.5h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 5.5 5.5l1.4-2.3 4.6 1.8V18a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2Z" />,
-  talk: <><path d="M3.5 5.5h11a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3h-2A1.5 1.5 0 0 1 2 13V7a1.5 1.5 0 0 1 1.5-1.5Z" /><path d="M16 9.5h3a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-1v2.5l-3-2.5h-3.5" /></>,
-  assess: <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V2.75h6V4" /><path d="m8.75 12.5 2.25 2.25 4.25-4.5" /></>,
-  path: <><path d="M12 21V3" /><path d="M5 5.5h10.5l2.5 2.5-2.5 2.5H5Z" /><path d="M19 12.5H8.5L6 15l2.5 2.5H19Z" /></>,
-  clock: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
-  ear: <><path d="M7 9.5a5 5 0 0 1 10 0c0 3-2.5 4-3.5 5.75S12.5 20 10 20a2.75 2.75 0 0 1-2.6-1.9" /><path d="M10 10a2 2 0 0 1 4 0c0 1.25-1.25 1.75-1.75 2.5" /></>,
-  shield: <><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6Z" /><path d="m8.75 12 2.25 2.25 4.25-4.5" /></>,
-  info: <><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5.5" /><path d="M12 7.75h.01" /></>,
-  people: <><circle cx="8.5" cy="8" r="3" /><circle cx="16.5" cy="9" r="2.5" /><path d="M3 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" /><path d="M15 14.2c3.3-.6 6 1.4 6 4.8" /></>,
-  heart: <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z" />,
-  boundary: <><circle cx="12" cy="12" r="8.5" strokeDasharray="2.6 2.6" /><circle cx="12" cy="12" r="3.25" /></>,
-  hand: <><path d="M3 14.5h3.5l3.5 2.5h4.5a1.5 1.5 0 0 0 0-3H11" /><path d="M6.5 14.5 10 11h3.5l6 3.5a1.6 1.6 0 0 1-1.5 2.8L15 16" /><path d="M14.5 4.5a2 2 0 0 1 3 0 2 2 0 0 1 3 0c.8.9.6 2.2-.3 3L17.5 9.5 15 7.5c-.9-.8-1.1-2.1-.5-3Z" /></>,
-  eye: <><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></>,
-  door: <><path d="M3.5 21h17" /><path d="M6 21V3.5h9V21" /><path d="M15 6h3.5v15" /><path d="M12 12.5h.01" /></>,
-  lock: <><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></>,
-};
-
-function Icon({ name }: { name: string }) {
-  return (
-    <svg className="ff-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      {iconPaths[name]}
-    </svg>
-  );
-}
+  { href: '#signs', label: 'Recognising the signs' },
+  { href: '#understanding', label: 'Understanding addiction' },
+  { href: '#talking', label: 'Talking with them' },
+  { href: '#calling', label: 'When you call' },
+  { href: '#wellbeing', label: 'Your wellbeing' },
+  { href: '#guides', label: 'Guides' },
+  { href: '#questions', label: 'Questions' },
+];
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export default function Families() {
   return (
     <>
-      {/* 01. HERO: editorial split with a real centre photograph */}
+      <Breadcrumbs trail={[{ name: 'For Families', path: '/for-families' }]} />
+
+      {/* Hero */}
       <section className="ff-hero" aria-labelledby="ff-hero-title">
         <div className="wrap">
-          <Breadcrumbs trail={[{ name: 'For Families', path: '/for-families' }]} />
           <div className="ff-hero__grid">
-            <div className="ff-hero__copy">
+            <div>
               <Eyebrow>For families</Eyebrow>
               <h1 id="ff-hero-title" className="display ff-hero__title">
                 You don’t have to figure this out <em>alone.</em>
@@ -212,11 +159,8 @@ export default function Families() {
                 </div>
               </div>
               <p className="ff-assure">
-                <Icon name="lock" />
-                <span>
-                  <strong>Free to enquire, in confidence.</strong> You can ask for guidance before your loved one is ready, and you are not
-                  committing to anything by asking.
-                </span>
+                <strong>Free to enquire, in confidence.</strong> You can ask for guidance before your loved one is ready, and you are not
+                committing to anything by asking.
               </p>
             </div>
 
@@ -235,18 +179,11 @@ export default function Families() {
             </figure>
           </div>
 
-          <nav className="ff-chapters" aria-label="On this page">
-            <p className="label">On this page</p>
-            <ul>
-              {chapters.map(([href, label]) => (
-                <li key={href}><a href={href}>{label}</a></li>
-              ))}
-            </ul>
-          </nav>
+          <OnThisPage links={chapters} />
         </div>
       </section>
 
-      {/* 02. RECOGNISING THE SIGNS: the disclaimer leads; the seven signs are grouped, never scored */}
+      {/* Recognising the signs: grouped, never scored */}
       <section id="signs" className="ff-signs section" aria-labelledby="signs-title">
         <div className="wrap ff-signs__grid">
           <Reveal className="ff-signs__intro">
@@ -255,21 +192,10 @@ export default function Families() {
             <p className="lede">
               Changes often arrive slowly and are easy to explain away one at a time. These are some of the things families describe.
             </p>
-            <figure className="ff-pattern">
-              <svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
-                <circle cx="120" cy="80" r="58" className="ff-pattern__a" />
-                <circle cx="200" cy="80" r="58" className="ff-pattern__b" />
-                <circle cx="160" cy="128" r="58" className="ff-pattern__c" />
-                <circle cx="160" cy="98" r="5" className="ff-pattern__dot" />
-                <text x="98" y="66" textAnchor="middle">Mood</text>
-                <text x="222" y="66" textAnchor="middle">Money</text>
-                <text x="160" y="160" textAnchor="middle">Routine</text>
-              </svg>
-              <figcaption>
-                <strong>No single sign proves addiction, and many have other causes.</strong> If several appear together or continue, it is
-                reasonable to ask for guidance.
-              </figcaption>
-            </figure>
+            <p className="ff-signs__caution">
+              <strong>No single sign proves addiction, and many have other causes.</strong> If several appear together or continue, it is
+              reasonable to ask for guidance.
+            </p>
           </Reveal>
 
           <Reveal className="ff-signs__list" delay={100}>
@@ -284,16 +210,16 @@ export default function Families() {
             ))}
             <p className="ff-signs__more">
               You do not need certainty before asking for guidance.{' '}
-              <Link href="/resources/signs-someone-needs-help" className="link-arrow">Read the full guide</Link>
+              <Link href="/for-families/signs-someone-needs-help" className="link-arrow">Read the full guide</Link>
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* 03. UNDERSTANDING ADDICTION: full-width editorial story on deep forest */}
+      {/* Understanding addiction */}
       <section id="understanding" className="ff-under section on-dark on-dark--deep" aria-labelledby="under-title">
         <div className="wrap">
-          <Reveal className="ff-under__head">
+          <Reveal>
             <Eyebrow>Understanding addiction</Eyebrow>
             <h2 id="under-title" className="ff-under__title">
               It is a health condition, <em>not a choice to hurt you.</em>
@@ -307,7 +233,7 @@ export default function Families() {
                 damaged, even when the person truly wants to stop.
               </p>
               <p>Recovery is possible. It is usually gradual, and setbacks are common. What helps most is steady, respectful support.</p>
-              <Link href="/resources/understanding-addiction" className="link-arrow">Understanding addiction as a health condition</Link>
+              <Link href="/for-families/understanding-addiction" className="link-arrow">Read: understanding addiction as a health condition</Link>
             </Reveal>
             <Reveal delay={120}>
               <blockquote className="ff-under__quote">
@@ -316,17 +242,10 @@ export default function Families() {
             </Reveal>
           </div>
 
-          <figure className="ff-under__line">
-            <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M0 78 C 40 78, 62 30, 92 44 C 124 60, 96 102, 76 82 C 58 62, 110 28, 150 56 C 182 78, 170 104, 150 92 C 128 78, 186 40, 232 56 C 268 68, 262 94, 248 88 C 232 80, 282 52, 330 60 C 420 74, 520 52, 640 50 C 760 48, 880 40, 992 38" />
-              <circle cx="992" cy="38" r="6" />
-            </svg>
-            <figcaption>Recovery rarely follows a straight line.</figcaption>
-          </figure>
         </div>
       </section>
 
-      {/* 04. APPROACHING SOMEONE YOU LOVE: five-step conversation guide */}
+      {/* Approaching someone you love */}
       <section id="talking" className="ff-talk section" aria-labelledby="talk-title">
         <div className="wrap ff-talk__grid">
           <Reveal className="ff-talk__intro">
@@ -343,7 +262,7 @@ export default function Families() {
                 is in immediate danger, call <a href="tel:112">{site.emergency.number}</a>.
               </p>
             </div>
-            <Link href="/resources/how-to-talk-to-a-loved-one" className="btn btn--primary ff-talk__cta">Read the full guide</Link>
+            <Link href="/for-families/how-to-talk-to-a-loved-one" className="btn btn--primary ff-talk__cta">Read the full guide</Link>
           </Reveal>
 
           <ol className="ff-talk__steps">
@@ -354,14 +273,13 @@ export default function Families() {
                   <h3 className="ff-tstep__title"><span className="sr-only">Step {i + 1}: </span>{s.title}</h3>
                   <p>{s.text}</p>
                 </div>
-                <span className="ff-tstep__mark"><Icon name={s.icon} /></span>
               </Reveal>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* 05. WHAT TO EXPECT WHEN YOU CALL: horizontal timeline on desktop, vertical on mobile */}
+      {/* What to expect when you call */}
       <section id="calling" className="ff-call section" aria-labelledby="call-title">
         <div className="wrap">
           <div className="sec-head sec-head--split">
@@ -379,8 +297,7 @@ export default function Families() {
           <ol className="ff-stages">
             {expect.map((s, i) => (
               <Reveal as="li" key={s.title} className="ff-stage" delay={i * 110}>
-                <span className="ff-stage__marker"><Icon name={s.icon} /></span>
-                <span className="ff-stage__n">Stage {pad(i + 1)}</span>
+                <span className="ff-stage__marker" aria-hidden="true">{pad(i + 1)}</span>
                 <h3 className="ff-stage__title">{s.title}</h3>
                 <p>{s.text}</p>
               </Reveal>
@@ -393,24 +310,24 @@ export default function Families() {
               confirmed directly by the centre.
             </p>
             <div className="ff-call__actions">
-              <a href={telHref} className="btn btn--primary">Call for Support</a>
+              <a href={telHref} className="btn btn--primary">Call {site.contact.phoneDisplay}</a>
               <Link href="/contact#get-help" className="btn btn--ghost">Request a callback</Link>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* 06. FAMILY WELLBEING: photograph beside three principles */}
+      {/* Family wellbeing */}
       <section id="wellbeing" className="ff-well section" aria-labelledby="well-title">
         <div className="wrap ff-well__grid">
-          <Reveal className="ff-well__media img-in">
+          <Reveal className="ff-well__media">
             <Photo
               src="/images/sharing-session"
               alt="Residents and visitors seated together in the centre’s hall during a sharing session, some applauding"
               sizes="(max-width: 899px) calc(100vw - 2.5rem), 520px"
               position="50% 55%"
             />
-            <p className="cap">A sharing session in the centre’s hall, residents and visitors together.</p>
+            <p className="cap">A sharing session in the centre’s hall, residents and visitors together. Shown with the consent of those pictured.</p>
           </Reveal>
 
           <div className="ff-well__copy">
@@ -425,11 +342,8 @@ export default function Families() {
             <ul className="ff-well__list">
               {wellbeing.map((w, i) => (
                 <Reveal as="li" key={w.title} delay={i * 90}>
-                  <span className="ff-well__mark"><Icon name={w.icon} /></span>
-                  <div>
-                    <h3 className="ff-well__title">{w.title}</h3>
-                    <p>{w.text}</p>
-                  </div>
+                  <h3 className="ff-well__title">{w.title}</h3>
+                  <p>{w.text}</p>
                 </Reveal>
               ))}
             </ul>
@@ -443,36 +357,7 @@ export default function Families() {
         </div>
       </section>
 
-      {/* 07. WHAT YOU CAN DO TODAY: four practical actions on forest */}
-      <section className="ff-today section on-dark" aria-labelledby="today-title">
-        <div className="wrap">
-          <div className="sec-head sec-head--split">
-            <Reveal>
-              <Eyebrow>What you can do today</Eyebrow>
-              <h2 id="today-title" className="h2">Four small steps, <em>starting now.</em></h2>
-            </Reveal>
-            <Reveal delay={120}>
-              <p className="lede">You do not have to solve everything at once. Each of these can be done today, in any order.</p>
-            </Reveal>
-          </div>
-          <ol className="ff-today__list">
-            {today.map((t, i) => (
-              <Reveal as="li" key={t.title} className="ff-act" delay={i * 90}>
-                <span className="ff-act__n" aria-hidden="true">{pad(i + 1)}</span>
-                <h3 className="ff-act__title">{t.title}</h3>
-                <p>{t.text}</p>
-                {t.link.href.startsWith('#') ? (
-                  <a href={t.link.href} className="ff-act__link">{t.link.label}</a>
-                ) : (
-                  <Link href={t.link.href} className="ff-act__link">{t.link.label}</Link>
-                )}
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 08. MYTHS AND MISUNDERSTANDINGS: myth / understanding comparison */}
+      {/* Myths and misunderstandings */}
       <section className="ff-myths section" aria-labelledby="myths-title">
         <div className="wrap">
           <div className="sec-head sec-head--split">
@@ -511,7 +396,7 @@ export default function Families() {
         </div>
       </section>
 
-      {/* 09. GUIDES FOR FAMILIES: featured self-care guide and three supporting guides */}
+      {/* Guides for families */}
       <section id="guides" className="ff-guides section" aria-labelledby="guides-title">
         <div className="wrap">
           <div className="ff-guides__head">
@@ -522,8 +407,8 @@ export default function Families() {
           </div>
 
           <div className="ff-guides__grid">
-            <Reveal className="ff-feature img-in">
-              <Link href={`/resources/${featured.slug}`} className="ff-feature__link">
+            <Reveal className="ff-feature">
+              <Link href={`/for-families/${featured.slug}`} className="ff-feature__link">
                 <Photo
                   src="/images/hall-prayer"
                   alt="Residents seated quietly on the floor of the centre’s hall, photographed from behind"
@@ -544,19 +429,16 @@ export default function Families() {
             </Reveal>
 
             <ul className="ff-guides__list">
-              {supporting.map(({ r, label, icon }, i) => (
-                <Reveal as="li" key={r.slug} delay={i * 90}>
-                  <Link href={`/resources/${r.slug}`} className="ff-gcard">
-                    <span className="ff-gcard__icon"><Icon name={icon} /></span>
-                    <span className="ff-gcard__body">
-                      <span className="ff-meta">
-                        <span className="ff-meta__cat">{label}</span>
-                        <span>{r.minutes} min read</span>
-                      </span>
-                      <span className="ff-gcard__title">{r.title}</span>
-                      <span className="ff-gcard__text">{r.excerpt}</span>
-                      <span className="more">Read guide</span>
+              {supporting.map(({ g, label }, i) => (
+                <Reveal as="li" key={g.slug} delay={i * 90}>
+                  <Link href={`/for-families/${g.slug}`} className="ff-gcard">
+                    <span className="ff-meta">
+                      <span className="ff-meta__cat">{label}</span>
+                      <span>{g.minutes} min read</span>
                     </span>
+                    <span className="ff-gcard__title">{g.title}</span>
+                    <span className="ff-gcard__text">{g.excerpt}</span>
+                    <span className="more">Read guide</span>
                   </Link>
                 </Reveal>
               ))}
@@ -565,7 +447,7 @@ export default function Families() {
         </div>
       </section>
 
-      {/* 10. COMMON QUESTIONS: ordinary questions only; emergencies have their own panel */}
+      {/* Common questions: ordinary questions only; emergencies have their own panel */}
       <section id="questions" className="ff-faq faq-sec section" aria-labelledby="faq-title">
         <div className="wrap faq-sec__grid">
           <div className="faq-sec__head">
@@ -578,30 +460,8 @@ export default function Families() {
         </div>
       </section>
 
-      {/* 11. MEDICAL EMERGENCY: compact safety panel. Wording restates the existing emergency FAQ. */}
-      <section className="ff-sos section section--compact" aria-labelledby="sos-title">
-        <div className="wrap">
-          <div className="ff-sos__panel">
-            <div className="ff-sos__call">
-              <p className="ff-sos__label">Medical emergency</p>
-              <a href="tel:112" className="ff-sos__num" aria-label={`Call ${site.emergency.number}, ${site.emergency.label}`}>{site.emergency.number}</a>
-              <p className="ff-sos__what">{site.emergency.label}</p>
-            </div>
-            <div className="ff-sos__body">
-              <h2 id="sos-title" className="ff-sos__title">In a medical emergency, do not wait for a callback.</h2>
-              <p>
-                Call <a href="tel:112">{site.emergency.number}</a> or go to the nearest hospital straight away. This applies to overdose,
-                seizures, severe withdrawal, collapse, chest pain, or if someone is at risk of harming themselves.
-              </p>
-              <p className="ff-sos__fine">
-                This website and our enquiry forms are not an emergency service, and a callback may not be immediate.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <EmergencyPanel />
 
-      {/* 12. FINAL CTA (shared component: phone, WhatsApp, callback, confidentiality) */}
       <ClosingCta
         title="You don’t have to carry this alone."
         text="Speak with our team. Tell us what is happening and we will help you understand what to do next."

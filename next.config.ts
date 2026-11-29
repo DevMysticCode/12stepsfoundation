@@ -3,10 +3,12 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   poweredByHeader: false,
   images: { formats: ['image/avif', 'image/webp'] },
-  // The Resources listing page was removed; its family guides now live on For Families.
-  // Temporary (307) so the page can be restored later without browsers caching the redirect.
+  // The Resources section has been removed for good. Its family guides now live under /for-families.
   async redirects() {
-    return [{ source: '/resources', destination: '/for-families#guides', permanent: false }];
+    return [
+      { source: '/resources', destination: '/for-families#guides', permanent: true },
+      { source: '/resources/:slug', destination: '/for-families/:slug', permanent: true },
+    ];
   },
   async headers() {
     return [

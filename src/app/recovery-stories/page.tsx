@@ -3,6 +3,7 @@ import { pageMeta } from '@/lib/seo';
 import { Breadcrumbs, ClosingCta, Eyebrow, Photo } from '@/components/ui';
 import Reveal from '@/components/Reveal';
 import { site, telHref, whatsappHref } from '@/config/site';
+import './stories.css';
 
 export const metadata = pageMeta({
   title: 'Recovery Stories',
@@ -20,59 +21,66 @@ const promises = [
 export default function Stories() {
   return (
     <>
+      <Breadcrumbs trail={[{ name: 'Recovery Stories', path: '/recovery-stories' }]} />
+
       <section className="page-hero page-hero--forest hero-dark on-dark">
         <div className="wrap">
-          <Breadcrumbs tone="dark" trail={[{ name: 'Recovery Stories', path: '/recovery-stories' }]} />
           <Eyebrow>Recovery stories</Eyebrow>
           <h1 className="display">Stories belong to the people who <em>lived them.</em></h1>
-          <p className="lede">This space is reserved for real stories, shared freely. Until the first one is ready, we will leave it honestly empty.</p>
+          <p className="lede">There are no stories here yet. This page will hold real stories, shared freely, once the people who lived them are ready.</p>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap cols2">
           <Reveal><h2 className="h2">How we will share stories</h2></Reveal>
-          <Reveal delay={100}>
-            <div className="belief" style={{ borderTop: '1px solid var(--charcoal)' }}>
-              {promises.map(([t, d]) => (
-                <article key={t} style={{ gridTemplateColumns: '1fr', alignItems: 'start', gap: '0.5rem' }}><h3 style={{ fontSize: '1.7rem' }}>{t}</h3><p>{d}</p></article>
-              ))}
-            </div>
+          <Reveal as="ol" className="st-promises" delay={100}>
+            {promises.map(([t, d]) => (
+              <li key={t}><h3>{t}</h3><p>{d}</p></li>
+            ))}
           </Reveal>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap split split--rev">
+      <section className="section st-shared">
+        <div className="wrap split">
           <Reveal>
-            <Photo src="/images/gathering-circle" alt="Residents seated together in the centre's hall facing a row of visitors, with balloons on the wall; faces blurred for privacy" sizes="(max-width: 900px) 100vw, 55vw" ratio="4/3" caption="Milestones are marked together" position="50% 50%" />
-            <p className="photo-note">Faces are blurred. This is not a testimonial; it shows the community that surrounds recovery.</p>
+            <Photo
+              src="/images/gathering-circle"
+              alt="Residents and visitors seated together in the centre’s hall for a recovery anniversary, with balloons on the wall; faces blurred for privacy"
+              sizes="(max-width: 899px) 100vw, 55vw"
+            />
+            <p className="cap">A recovery anniversary at the centre. Faces are blurred. This is not a testimonial; it shows the community around recovery.</p>
           </Reveal>
           <Reveal delay={100}>
-            <h2 className="h2">Recovery is <em>marked together.</em></h2>
-            <p className="lede" style={{ marginTop: '1rem' }}>Anniversaries and milestones are moments the whole community can share in. Individual stories will appear here only once the people who lived them are ready, and on their terms.</p>
+            <h2 className="h2">Milestones are <em>marked together.</em></h2>
+            <p className="lede">
+              Anniversaries are moments the whole community shares in. Individual stories will appear here only when the people who lived
+              them are ready, and on their terms.
+            </p>
           </Reveal>
         </div>
       </section>
 
-      <section className="section" style={{ background: 'var(--sage-soft)' }}>
+      <section className="section section--sage">
         <div className="wrap cols2">
           <Reveal>
             <h2 className="h2">Would you like to <em>share yours?</em></h2>
-            <p className="lede" style={{ marginTop: '1rem' }}>
-              If you are in recovery and want to tell your story, in your own words and entirely on your terms, you can speak with our
-              team first. There is no pressure, and you can decide later.
+            <p className="lede">
+              If you are in recovery and want to tell your story, in your own words and on your terms, you can speak with the team first.
+              There is no pressure, and you can decide later.
             </p>
           </Reveal>
-          <Reveal delay={100} className="stack">
-            <div className="actions" style={{ marginTop: 0 }}>
+          <Reveal delay={100} className="st-invite">
+            <div className="actions">
               <a href={telHref} className="btn btn--primary">Call {site.contact.phoneDisplay}</a>
-              <a href={whatsappHref('Hello, I would like to ask about sharing my recovery story.')} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">WhatsApp</a>
+              <a href={whatsappHref('Hello, I would like to ask about sharing my recovery story.')} target="_blank" rel="noopener noreferrer" className="btn btn--ghost btn--noarrow">WhatsApp</a>
             </div>
-            <p className="photo-note">Looking for support yourself? <Link href="/contact#get-help">Request a confidential callback</Link>.</p>
+            <p className="note">Looking for support yourself? <Link href="/contact#get-help">Request a confidential callback</Link>.</p>
           </Reveal>
         </div>
       </section>
+
       <ClosingCta />
     </>
   );

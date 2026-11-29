@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { breadcrumbJsonLd, pageMeta } from '@/lib/seo';
-import { ClosingCta, Eyebrow, JsonLd, Photo } from '@/components/ui';
+import { pageMeta } from '@/lib/seo';
+import { Breadcrumbs, ClosingCta, Eyebrow, Photo } from '@/components/ui';
 import Reveal from '@/components/Reveal';
 import { principles } from '@/content/general';
 import { fullAddress, site, telHref } from '@/config/site';
+import './about.css';
 
 export const metadata = pageMeta({
   title: 'About Us',
@@ -16,12 +17,12 @@ export const metadata = pageMeta({
 
 const signName = `12 Steps ${site.centreName}`;
 
-/* The five convictions. Wording unchanged; the first is featured, the next two medium, the last two supporting. */
+/* The five convictions: the first is featured, the next two medium, the last two supporting. */
 const beliefs = [
   ['Addiction is a health condition', 'It is not a moral failure or a lack of willpower. Treating it that way opens the door to help rather than shame.'],
   ['Every person is different', 'Different substances, histories, families and strengths. Recovery plans should begin with listening, not with a template.'],
   ['Recovery takes time', 'We do not promise quick fixes or guaranteed outcomes. Honest, patient, long-term support is what we believe in.'],
-  ['Families matter', 'Addiction affects everyone close to it. Families deserve support, information and a voice in the journey.'],
+  ['Families matter', 'Addiction affects everyone close to it. Families deserve support, information and a say in how they are involved.'],
   ['Dignity and confidentiality', 'People seeking help are entitled to respect and privacy at every stage.'],
 ];
 
@@ -37,7 +38,6 @@ const honesty = [
 type Fact = { label: string; value: ReactNode; source: string };
 const confirmed: Fact[] = [
   { label: 'Name on our signboard', value: <>{signName}<span className="odia" lang="or">{site.centreNameOdia}</span></>, source: 'Centre signage and flyers' },
-  { label: 'Website name', value: site.name, source: 'This website' },
   { label: 'Address', value: <a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer">{fullAddress()}<span className="sr-only"> (opens Google Maps in a new tab)</span></a>, source: 'Printed on centre flyers' },
   { label: 'Phone', value: <a href={telHref}>{site.contact.phoneDisplay}</a>, source: 'Printed on centre flyers' },
 ];
@@ -54,13 +54,12 @@ const pending = maybe.filter((m) => !m.value);
 export default function About() {
   return (
     <>
-      {/* Breadcrumb structured data only; no visible trail on this page. */}
-      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About Us', path: '/about' }])} />
+      <Breadcrumbs trail={[{ name: 'About Us', path: '/about' }]} />
 
-      {/* A. HERO: editorial two-column, light. (The homepage hero is dark with an arched portrait.) */}
+      {/* Hero */}
       <section className="ab-hero" aria-labelledby="about-title">
         <div className="wrap ab-hero__grid">
-          <div className="ab-hero__copy">
+          <div>
             <Eyebrow>About us</Eyebrow>
             <h1 id="about-title" className="display ab-hero__title">
               Because nobody should face addiction <em>alone.</em>
@@ -72,7 +71,7 @@ export default function About() {
             </p>
             <div className="actions">
               <a href={telHref} className="btn btn--primary">Call {site.contact.phoneDisplay}</a>
-              <Link href="/contact#get-help" className="btn btn--ghost btn--noarrow">Request a Callback</Link>
+              <Link href="/contact#get-help" className="btn btn--ghost btn--noarrow">Request a callback</Link>
             </div>
             <dl className="ab-hero__meta">
               <div><dt>Where</dt><dd>{site.address.lines[0]}, {site.address.locality}</dd></div>
@@ -92,7 +91,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* B. WHY WE EXIST: story + highlighted statement + supporting photo */}
+      {/* Why we exist */}
       <section className="ab-why section" aria-labelledby="why-title">
         <div className="wrap">
           <div className="ab-why__grid">
@@ -113,10 +112,10 @@ export default function About() {
               </p>
               <div className="ab-links">
                 <Link href="/approach" className="link-arrow">Our recovery approach</Link>
-                <Link href="/#env-title" className="link-arrow">A day at the centre</Link>
+                <Link href="/approach#daily-rhythm" className="link-arrow">A day at the centre</Link>
               </div>
             </Reveal>
-            <Reveal delay={120} className="ab-why__media ab-reveal-img">
+            <Reveal delay={120} className="ab-why__media">
               <Photo
                 src="/images/yoga"
                 alt="Residents practising a yoga pose together with hands raised above their heads; faces blurred for privacy"
@@ -136,7 +135,7 @@ export default function About() {
                 signboard as <strong>{signName}</strong>. “12 Steps” refers to the twelve-step path to recovery.
               </p>
             </div>
-            <div className="ab-name__board">
+            <div>
               <p className="ab-label">On the 12 Steps board in our hall</p>
               <ul className="ab-principles">{principles.map((p) => <li key={p}>{p}</li>)}</ul>
             </div>
@@ -144,7 +143,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* C. RECOVERY IS SHARED: anniversary photograph */}
+      {/* Recovery is shared */}
       <section className="ab-shared section" aria-labelledby="shared-title">
         <div className="wrap">
           <div className="sec-head sec-head--split">
@@ -160,7 +159,7 @@ export default function About() {
               <p className="ab-shared__fine">NA is an independent fellowship. It is not run by, or affiliated with, the centre.</p>
             </Reveal>
           </div>
-          <Reveal as="figure" className="ab-shared__figure ab-reveal-img">
+          <Reveal as="figure" className="ab-shared__figure">
             <Photo
               src="/images/gathering-anniversary"
               alt="Residents and visitors gathered in the centre's hall for a recovery anniversary, with balloons and the 12 Steps board on the wall; faces blurred for privacy"
@@ -174,7 +173,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* D. FIVE CONVICTIONS: asymmetric editorial grid */}
+      {/* What we believe */}
       <section className="ab-beliefs section" aria-labelledby="beliefs-title">
         <div className="wrap">
           <Reveal className="sec-head">
@@ -193,8 +192,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* E. COMMITMENT TO HONESTY: the strongest moment, deep green */}
-      <section className="ab-honesty section on-dark on-dark--deep" aria-labelledby="honesty-title">
+      {/* Commitment to honesty */}
+      <section className="section on-dark on-dark--deep" aria-labelledby="honesty-title">
         <div className="wrap">
           <Reveal className="ab-honesty__head">
             <Eyebrow>Our commitment to honesty</Eyebrow>
@@ -204,7 +203,6 @@ export default function About() {
           </Reveal>
           <div className="ab-honesty__body">
             <Reveal className="ab-honesty__copy">
-              <p className="ab-honesty__lede">No guaranteed outcomes, no invented statistics, no borrowed credentials.</p>
               <p>
                 Everything on this website describes what the centre does and believes. Where details such as clinical staff,
                 registrations or specific programme methods are still being confirmed, we say so plainly instead of guessing.
@@ -227,7 +225,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* F. CENTRE INFORMATION: confirmed vs awaiting confirmation */}
+      {/* Facts about the centre: confirmed, and awaiting confirmation */}
       <section className="ab-centre section" id="centre" aria-labelledby="centre-title">
         <div className="wrap ab-centre__grid">
           <Reveal className="ab-centre__head">
@@ -270,7 +268,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* G. CLOSING (shared component, same as every page) */}
       <ClosingCta />
     </>
   );

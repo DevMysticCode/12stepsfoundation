@@ -11,16 +11,16 @@ export const metadata = pageMeta({
 export default function Privacy() {
   return (
     <>
+      <Breadcrumbs trail={[{ name: 'Privacy Policy', path: '/privacy' }]} />
       <section className="page-hero page-hero--ivory">
-        <div className="wrap wrap--narrow" style={{ marginInline: 'auto' }}>
-          <Breadcrumbs trail={[{ name: 'Privacy Policy', path: '/privacy' }]} />
+        <div className="wrap wrap--narrow">
           <Eyebrow>Privacy Policy</Eyebrow>
-          <h1 className="display" style={{ fontSize: 'clamp(2.2rem, 5.5vw, 4rem)' }}>Your privacy matters to us.</h1>
+          <h1 className="display display--page">Your privacy matters to us.</h1>
           <p className="lede">Seeking help for addiction is sensitive. We collect as little as we can and handle it with care.</p>
         </div>
       </section>
       <section className="section">
-        <div className="wrap wrap--narrow legal prose" style={{ marginInline: 'auto' }}>
+        <div className="wrap wrap--narrow legal prose">
           <PlaceholderNote>This policy is a plain-language draft for review by the centre and a qualified legal adviser before launch, including compliance with India’s Digital Personal Data Protection Act, 2023.</PlaceholderNote>
 
           <h2>What we collect</h2>

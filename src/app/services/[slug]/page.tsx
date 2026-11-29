@@ -28,8 +28,8 @@ function HelpPanel({ s }: { s: Service }) {
       <h2>Speak with our team</h2>
       <p>Ask about {s.kicker.toLowerCase()} support. A first conversation is confidential and carries no obligation.</p>
       <a href={telHref} className="btn btn--accent">Call {site.contact.phoneDisplay}</a>
-      <a href={whatsappHref(`Hello, I would like to ask about ${s.title}.`)} target="_blank" rel="noopener noreferrer" className="btn btn--ghost-light">WhatsApp</a>
-      <Link href="/contact#get-help" className="btn btn--ghost-light">Request a callback</Link>
+      <a href={whatsappHref(`Hello, I would like to ask about ${s.title}.`)} target="_blank" rel="noopener noreferrer" className="btn btn--ghost-light btn--noarrow">WhatsApp</a>
+      <Link href="/contact#get-help" className="btn btn--ghost-light btn--noarrow">Request a callback</Link>
     </aside>
   );
 }
@@ -47,49 +47,44 @@ function Related({ s }: { s: Service }) {
             <Link key={i.href} href={i.href}><span>{i.title}</span><span aria-hidden="true">→</span></Link>
           ))}
         </div>
+        <Link href="/services" className="link-arrow related__back">All programs &amp; services</Link>
       </div>
     </section>
   );
 }
 
-const trail = (s: Service) => [
-  { name: 'Programs & Services', path: '/services' },
-  { name: s.title, path: `/services/${s.slug}` },
-];
+function Caution({ s }: { s: Service }) {
+  return s.caution ? (
+    <div className="emergency svc-caution" role="note"><strong>Important safety information</strong><span>{s.caution}</span></div>
+  ) : null;
+}
 
 function Guidance({ s }: { s: Service }) {
   return (
-    <>
+    <div className="svc-guidance">
       <h2>How to seek professional guidance</h2>
       <ul className="checks">{s.guidance.map((g) => <li key={g}>{g}</li>)}</ul>
-      {s.caution && (
-        <div style={{ marginTop: '1.5rem' }}>
-          <div className="emergency"><strong>Important safety information</strong><span>{s.caution}</span></div>
-        </div>
-      )}
-      <p className="photo-note" style={{ marginTop: '1.5rem' }}>{AVAILABILITY_NOTE}</p>
-    </>
+      <Caution s={s} />
+      <p className="note">{AVAILABILITY_NOTE}</p>
+    </div>
   );
 }
 
-/* Variant A: long-form editorial with a sticky help panel */
+/* Variant A: long-form text beside a sticky help panel */
 function Split({ s }: { s: Service }) {
   return (
     <>
       <section className="page-hero page-hero--ivory">
-        <div className="wrap">
-          <Breadcrumbs trail={trail(s)} />
-          <div className="split">
-            <div><Eyebrow>{s.kicker}</Eyebrow><h1 className="display">{s.title}</h1><p className="lede">{s.summary}</p></div>
-            {s.image && <Photo src={s.image.src} alt={s.image.alt} sizes="(max-width: 900px) 100vw, 40vw" ratio="4/3" position="50% 55%" />}
-          </div>
+        <div className="wrap split">
+          <div><Eyebrow>{s.kicker}</Eyebrow><h1 className="display">{s.title}</h1><p className="lede">{s.summary}</p></div>
+          {s.image && <Photo src={s.image.src} alt={s.image.alt} sizes="(max-width: 899px) 100vw, 40vw" position="50% 55%" preload />}
         </div>
       </section>
       <section className="section">
         <div className="wrap svc-split">
           <div className="prose">
             {s.intro.map((p) => <p key={p}>{p}</p>)}
-            <p className="pull" style={{ margin: '2.5rem 0' }}>{s.pullQuote}</p>
+            <p className="pull">{s.pullQuote}</p>
             <h2>Who may benefit</h2>
             <ul className="checks">{s.who.map((w) => <li key={w}>{w}</li>)}</ul>
             <h2>What the support involves</h2>
@@ -103,13 +98,12 @@ function Split({ s }: { s: Service }) {
   );
 }
 
-/* Variant B: step-by-step timeline */
+/* Variant B: numbered stages */
 function Journey({ s }: { s: Service }) {
   return (
     <>
       <section className="page-hero page-hero--sage">
         <div className="wrap">
-          <Breadcrumbs trail={trail(s)} />
           <Eyebrow>{s.kicker}</Eyebrow>
           <h1 className="display">{s.title}</h1>
           <p className="lede">{s.summary}</p>
@@ -123,71 +117,66 @@ function Journey({ s }: { s: Service }) {
             <ul className="checks">{s.who.map((w) => <li key={w}>{w}</li>)}</ul>
           </Reveal>
           <Reveal delay={100}>
-            <h2 className="h3" style={{ marginBottom: '1.75rem' }}>What the process involves</h2>
+            <h2 className="h3 svc-steps-title">What the process involves</h2>
             <ol className="timeline">{s.involves.map((i) => <li key={i.title}><h3>{i.title}</h3><p>{i.text}</p></li>)}</ol>
           </Reveal>
         </div>
       </section>
       <section className="section on-dark">
         <div className="wrap cols2">
-          <div><p className="pull">{s.pullQuote}</p></div>
+          <p className="pull">{s.pullQuote}</p>
           <div className="prose">
-            <h2 style={{ marginTop: 0, color: 'var(--ivory)' }}>How to seek professional guidance</h2>
+            <h2>How to seek professional guidance</h2>
             <ul className="checks">{s.guidance.map((g) => <li key={g}>{g}</li>)}</ul>
             <div className="actions">
               <a href={telHref} className="btn btn--accent">Call {site.contact.phoneDisplay}</a>
-              <Link href="/contact#get-help" className="btn btn--ghost-light">Request a callback</Link>
+              <Link href="/contact#get-help" className="btn btn--ghost-light btn--noarrow">Request a callback</Link>
             </div>
           </div>
         </div>
       </section>
-      <section className="section" style={{ paddingBlock: '3rem' }}>
+      <section className="section--compact">
         <div className="wrap wrap--narrow">
-          {s.caution ? (
-            <div className="emergency"><strong>Important safety information</strong><span>{s.caution}</span></div>
-          ) : (
-            <EmergencyNotice compact />
-          )}
-          <p className="photo-note" style={{ marginTop: '1.25rem' }}>{AVAILABILITY_NOTE}</p>
+          {s.caution ? <Caution s={s} /> : <EmergencyNotice compact />}
+          <p className="note">{AVAILABILITY_NOTE}</p>
         </div>
       </section>
     </>
   );
 }
 
-/* Variant C: dark, statement-led */
+/* Variant C: statement-led, on forest */
 function Statement({ s }: { s: Service }) {
   return (
     <>
       <section className="page-hero page-hero--forest hero-dark on-dark">
         <div className="wrap">
-          <Breadcrumbs tone="dark" trail={trail(s)} />
           <Eyebrow>{s.kicker}</Eyebrow>
           <h1 className="display">{s.title}</h1>
-          <p className="pull" style={{ marginTop: '2.5rem' }}>{s.pullQuote}</p>
+          <p className="pull">{s.pullQuote}</p>
         </div>
       </section>
       <section className="section">
         <div className="wrap cols2">
           <Reveal className="prose"><p className="lede">{s.summary}</p>{s.intro.map((p) => <p key={p}>{p}</p>)}</Reveal>
           <Reveal delay={100}>
-            <h2 className="h3" style={{ marginBottom: '1rem' }}>Who may benefit</h2>
+            <h2 className="h3 svc-steps-title">Who may benefit</h2>
             <ul className="checks">{s.who.map((w) => <li key={w}>{w}</li>)}</ul>
           </Reveal>
         </div>
       </section>
-      <section className="section" style={{ background: 'var(--sage-soft)' }}>
+      <section className="section section--sage">
         <div className="wrap">
-          <h2 className="h2" style={{ marginBottom: '2.5rem' }}>What the support involves</h2>
-          <div className="cards-flat cards-flat--3" style={{ gridTemplateColumns: undefined }}>
+          <h2 className="h2 sec-head">What the support involves</h2>
+          <ol className="svc-involves">
             {s.involves.map((i, n) => (
-              <Reveal key={i.title} delay={n * 60}>
-                <p className="eyebrow" style={{ marginBottom: '0.5rem' }}>{String(n + 1).padStart(2, '0')}</p>
-                <h3 className="h3" style={{ marginBottom: '0.5rem' }}>{i.title}</h3>
-                <p style={{ margin: 0, color: 'var(--ink-soft)' }}>{i.text}</p>
+              <Reveal as="li" key={i.title} delay={(n % 3) * 60}>
+                <span className="svc-involves__n" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span>
+                <h3>{i.title}</h3>
+                <p>{i.text}</p>
               </Reveal>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
       <section className="section">
@@ -205,6 +194,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!s) notFound();
   return (
     <>
+      <Breadcrumbs trail={[{ name: 'Programs & Services', path: '/services' }, { name: s.title, path: `/services/${s.slug}` }]} />
       {s.variant === 'split' && <Split s={s} />}
       {s.variant === 'journey' && <Journey s={s} />}
       {s.variant === 'statement' && <Statement s={s} />}

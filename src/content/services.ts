@@ -10,7 +10,7 @@ export type Service = {
   involves: { title: string; text: string }[];
   guidance: string[];
   caution?: string;
-  /** What the centre's own materials support. Shown on the admin README, not publicly. */
+  /** 'material': supported by the centre's own materials. 'to-confirm': shown publicly with a "To be confirmed" tag. */
   evidence: 'material' | 'to-confirm';
   related: string[];
   image?: { src: string; alt: string };
@@ -238,7 +238,7 @@ export const services: Service[] = [
       'Anyone preparing to return to family, work or study after treatment.',
     ],
     involves: [
-      { title: 'A structured day', text: 'A shared daily rhythm including prayer, yoga, pranayama, counselling, meals, recreation and group sharing. See "A day at the centre" for the schedule displayed at our centre.' },
+      { title: 'A structured day', text: 'A shared daily rhythm including prayer, yoga, pranayama, counselling, meals, recreation and group sharing. The schedule displayed at the centre is on the Our Approach page.' },
       { title: 'Healthy food and rest', text: 'Regular, balanced meals and proper sleep help the body and mind recover.' },
       { title: 'Recreation and community', text: 'Indoor games, shared activities and time together rebuild the ability to enjoy life without substances.' },
       { title: 'Life skills', text: 'Daily responsibilities, communication, managing money and time, and preparing for work or study.' },
@@ -251,27 +251,10 @@ export const services: Service[] = [
   },
 ];
 
-export const serviceIndex = [
-  { n: '01', title: 'Alcohol Addiction Recovery', slug: 'alcohol-addiction-treatment' },
-  { n: '02', title: 'Drug Addiction Recovery', slug: 'drug-addiction-treatment' },
-  { n: '03', title: 'Medical Detoxification', slug: 'detoxification-medical-support' },
-  { n: '04', title: 'Individual Counselling', slug: 'counselling-therapy' },
-  { n: '05', title: 'Group Therapy', slug: 'counselling-therapy' },
-  { n: '06', title: 'Relapse Prevention', slug: 'relapse-prevention' },
-  { n: '07', title: 'Mental Health & Dual-Diagnosis Support', slug: 'mental-health-dual-diagnosis' },
-  { n: '08', title: 'Rehabilitation & Life Skills', slug: 'rehabilitation-aftercare' },
-  { n: '09', title: 'Family Counselling', slug: 'for-families', href: '/for-families' },
-  { n: '10', title: 'Aftercare & Recovery Support', slug: 'rehabilitation-aftercare' },
-] as { n: string; title: string; slug: string; href?: string }[];
-
 export const serviceHref = (slug: string) => (slug === 'for-families' ? '/for-families' : `/services/${slug}`);
 
-/* =========================================================
-   The eight service areas, in one place.
-   Seven have their own detail page above; Family Counselling &
-   Support lives on /for-families. Every list of services on the
-   site (Programs & Services, homepage, footer) reads from here.
-   ========================================================= */
+/* The eight service areas. Seven have their own detail page above; Family Counselling & Support lives on /for-families.
+   Every list of services on the site (Programs & Services, homepage, footer) reads from here. */
 
 /** The eighth service area. Its detail content is the For Families page. */
 export const familyService = {
